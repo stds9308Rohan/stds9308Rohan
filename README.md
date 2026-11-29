@@ -68,7 +68,7 @@
 <!--                         ABOUT ME                               -->
 <!-- ═══════════════════════════════════════════════════════════════ -->
 
-## 👨‍💻 About Me
+##  About Me
 
 ### 🎓 B.Sc. Data Science & AI Student
 
@@ -230,8 +230,8 @@ Core coursework spans **statistics, Python programming, data analysis, SQL, prog
 🏆 **3× Hackathon Participant**  
 🥉 **Rank 3 — Semester II**  
 📊 **9.3+ CGPA**  
-🚀 **AI • Data Science • Engineering Projects**  
-🏃 **Competitive Sprinter Athletics • Since 2014**
+🚀 **AI • Data Science • Feature Engineering Projects**  
+🏃 **Competitive Sprinter : Athletics • Since 2014**
 
 ---
 
