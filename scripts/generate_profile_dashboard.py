@@ -115,7 +115,7 @@ def build(data):
     s.append(panel(770,284,676,350,"CONTRIBUTION HEATMAP","Daily contribution intensity · GitHub contribution calendar"))
     # days in chronological grid; align columns by week
     levels={"NONE":0,"FIRST_QUARTILE":1,"SECOND_QUARTILE":2,"THIRD_QUARTILE":3,"FOURTH_QUARTILE":4}
-    cell=11; gap=4; x0=798; y0=355
+    cell=8; gap=3; x0=798; y0=355
     for i,d in enumerate(days):
         dt=datetime.strptime(d["date"],"%Y-%m-%d")
         col=i//7; row=dt.weekday()
