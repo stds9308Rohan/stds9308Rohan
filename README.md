@@ -358,6 +358,24 @@ MLOps · DevOps
 
 <br>
 
+<!-- ==================== AUTOMATED PROFILE ANALYTICS ==================== -->
+
+<h2 align="center">🛰️ Live Developer Analytics · RXTRACKER</h2>
+
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/stds9308Rohan/stds9308Rohan/main/assets/profile-analytics.svg"
+    width="100%"
+    alt="Automated GitHub analytics dashboard with language distribution, contribution heatmap, monthly trend, isometric activity terrain and repository metrics"
+  />
+</p>
+
+<p align="center">
+  <sub>Automatically generated from GitHub contribution and repository data · Refreshes daily through GitHub Actions</sub>
+</p>
+
+<!-- ====================================================================== -->
+
 <!-- ==================== FOOTER ============================= -->
 
 <p align="center">
