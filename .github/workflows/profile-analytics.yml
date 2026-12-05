@@ -1,6 +1,10 @@
 name: Refresh GitHub Profile Analytics
 
 on:
+  push:
+    paths:
+      - "scripts/generate_profile_dashboard.py"
+      - ".github/workflows/profile-analytics.yml"
   schedule:
     - cron: "17 1 * * *"
   workflow_dispatch:
