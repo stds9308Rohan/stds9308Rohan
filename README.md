@@ -107,14 +107,14 @@ Core coursework spans **statistics, Python programming, data analysis, SQL, prog
 <td width="30%" align="center">
 
 <img
-  src="https://img.shields.io/badge/CGPA-9.24%2F10-64FFDA?style=for-the-badge&labelColor=333333&color=64FFDA"
-  alt="CGPA 9.24/10"
+  src="https://img.shields.io/badge/CGPA-9.3%2F10-64FFDA?style=for-the-badge&labelColor=333333&color=64FFDA"
+  alt="CGPA 9.3/10"
 />
 
 <br><br>
 
-<i>Current SGPA: 9.73</i> <br>
-<i>Current CGPA: 9.24</i>
+<i>Current SGPA: 9.36</i> <br>
+<i>Current CGPA: 9.3</i>
 
 </td>
 
