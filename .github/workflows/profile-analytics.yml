@@ -30,7 +30,7 @@ jobs:
 
       - name: Generate analytics dashboard
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_profile_dashboard.py
 
       - name: Commit refreshed dashboard
