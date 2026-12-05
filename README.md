@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <b> Data → Engineering → Intelligence → ImpactAnalysis</b>
+  <b> Data → Engineering → Intelligence → Impact</b>
 </p>
 
 <p align="center">
@@ -107,14 +107,14 @@ Core coursework spans **statistics, Python programming, data analysis, SQL, prog
 <td width="30%" align="center">
 
 <img
-  src="https://img.shields.io/badge/CGPA-9.3%2F10-64FFDA?style=for-the-badge&labelColor=333333&color=64FFDA"
-  alt="CGPA 9.3/10"
+  src="https://img.shields.io/badge/CGPA-9.24%2F10-64FFDA?style=for-the-badge&labelColor=333333&color=64FFDA"
+  alt="CGPA 9.24/10"
 />
 
 <br><br>
 
-<i>First Year 9.23</i> <br>
-<i>Second Year 9.3</i>
+<i>Current SGPA: 9.73</i> <br>
+<i>Current CGPA: 9.24</i>
 
 </td>
 
@@ -227,7 +227,7 @@ Core coursework spans **statistics, Python programming, data analysis, SQL, prog
 
 🏆 **3× Hackathon Participant**  
 🥉 **Rank 3 — Semester II**  
-📊 **9.3+ CGPA**  
+📊 **9.24 CGPA**  
 🚀 **AI • Data Science • Feature Engineering Projects**  
 🏃 **Competitive Sprinter : Athletics • Since 2014**
 
@@ -268,94 +268,93 @@ Core coursework spans **statistics, Python programming, data analysis, SQL, prog
   <sub>Isometric contribution terrain · commits · pull requests · issues · reviews · repository language mix</sub>
 </p>
 
-<!-- ===================== LIVE STATS ======================== -->
+<!-- ===================== LIVE ANALYTICS DASHBOARD ======================== -->
 
-<p align="center">
-
-  <img
-    src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=stds9308Rohan&theme=github_dark&animation=rise&duration=3"
-    width="48%"
-    alt="GitHub Statistics"
-  />
-
-  <img
-    src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=stds9308Rohan&theme=github_dark&animation=draw&duration=3"
-    width="48%"
-    alt="Top Languages"
-  />
-
-</p>
-
-<br>
-
-<!-- ================= PROFILE DETAILS ====================== -->
-
-<p align="center">
-
-  <img
-    src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=stds9308Rohan&theme=github_dark&animation=rgb-soft&duration=8"
-    width="96%"
-    alt="GitHub Profile Activity"
-  />
-
-</p>
-
-<br>
-
-<!-- ==================== ACTIVITY =========================== -->
-
-<h3 align="center">🔥 Contribution Activity</h3>
+<h3 align="center">📊 Repository & Commit Analytics</h3>
 
 <p align="center">
   <img
-    src="https://github-readme-activity-graph.vercel.app/graph?username=stds9308Rohan&bg_color=0d1117&color=36BCF7&line=00E5FF&point=FFFFFF&area=true&hide_border=true&custom_title=ROHAN%20NAIK%20%E2%80%94%20CODE%20ACTIVITY"
-    width="96%"
-    alt="GitHub Contribution Graph"
+    src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=stds9308Rohan&theme=github_dark"
+    width="49%"
+    alt="Repository language distribution"
+  />
+  <img
+    src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=stds9308Rohan&theme=github_dark"
+    width="49%"
+    alt="Most committed languages"
   />
 </p>
 
-<br>
+<h3 align="center">⚡ GitHub Performance Metrics</h3>
 
-<!-- ==================== METRICS ============================ -->
+<p align="center">
+  <img
+    src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=stds9308Rohan&theme=github_dark"
+    width="49%"
+    alt="GitHub statistics including commits, stars and contributions"
+  />
+  <img
+    src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=stds9308Rohan&theme=github_dark&utcOffset=5.5"
+    width="49%"
+    alt="Commit activity by time of day in India Standard Time"
+  />
+</p>
+
+<h3 align="center">📈 Contribution & Activity Timeline</h3>
+
+<p align="center">
+  <img
+    src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=stds9308Rohan&theme=github_dark"
+    width="98%"
+    alt="GitHub contribution profile details"
+  />
+</p>
+
+<p align="center">
+  <img
+    src="https://github-readme-activity-graph.vercel.app/graph?username=stds9308Rohan&bg_color=0d1117&color=60a5fa&line=a78bfa&point=ffffff&area=true&hide_border=true&custom_title=ROHAN%20NAIK%20%E2%80%94%20CONTRIBUTION%20TIMELINE"
+    width="98%"
+    alt="GitHub contribution activity graph"
+  />
+</p>
+
+<h3 align="center">🧭 Developer Overview</h3>
 
 <table align="center">
 <tr>
-
 <td align="center" width="33%">
 
-### ⚡ CODE
+### 💻 CODE
+**Languages & Repositories**
 
-**Build**
-
-Python • SQL  
-ML • AI
+Python · TypeScript · SQL  
+JavaScript · C++
 
 </td>
-
 <td align="center" width="33%">
 
-### 🔄 ENGINEER
+### ⚙️ ENGINEER
+**Data & Systems**
 
-**Pipeline**
-
-ETL • APIs  
-Data • MLOps
+ETL · APIs · Databases  
+ML · Data Engineering
 
 </td>
-
 <td align="center" width="33%">
 
-### 🚀 DEPLOY
+### 🚀 BUILD
+**Delivery & Deployment**
 
-**Impact**
-
-Git • Docker  
-DevOps • Cloud
+Git · Docker · CI/CD  
+MLOps · DevOps
 
 </td>
-
 </tr>
 </table>
+
+<p align="center">
+  <sub>Analytics are generated from GitHub activity. Some third-party cards may take time to refresh or may be temporarily unavailable.</sub>
+</p>
 
 <br>
 
