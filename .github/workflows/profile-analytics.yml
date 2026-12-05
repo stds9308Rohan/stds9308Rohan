@@ -1,0 +1,42 @@
+name: Refresh GitHub Profile Analytics
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-analytics
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate analytics dashboard
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_profile_dashboard.py
+
+      - name: Commit refreshed dashboard
+        run: |
+          if [[ -n "$(git status --porcelain assets/profile-analytics.svg)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/profile-analytics.svg
+            git commit -m "chore: refresh GitHub profile analytics"
+            git push
+          else
+            echo "Dashboard is already up to date."
+          fi
