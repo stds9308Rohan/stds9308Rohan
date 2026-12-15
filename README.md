@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <b> Data → Engineering → Intelligence → Impact</b>
+  <b> Raw Data → Sorted Data → Engineering → Intelligence → Impact</b>
 </p>
 
 <p align="center">
