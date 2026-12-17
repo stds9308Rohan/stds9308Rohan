@@ -76,13 +76,25 @@
 
 ### ⚡ What I Do
 
-- 🤖 Explore **Machine Learning, Artificial Intelligence & Computer Vision**
-- 📊 Build **data-driven applications and ML solutions**
-- ⚙️ Explore **Data Engineering, MLOps & DevOps**
-- 🔄 Learn **CI/CD, Docker & AI deployment workflows**
-- 🏆 Participate in **hackathons and real-world technical projects**
-- 🚀 Currently working on **Viranikosh** — an AI-powered cultural heritage preservation platform
+-## 🔥 Current Projects & Highlights
 
+- 🌪️ **[STORMX](https://github.com/stds9308Rohan/STORMX)** — Developing a full-stack geospatial weather intelligence platform using Next.js, TypeScript, FastAPI, PostgreSQL, and interactive 2D/3D mapping, with real-time meteorological data integration.
+- 🤖 **[Agent Harness Engineering](https://github.com/stds9308Rohan/Agent-Harness-Engineering)** — Exploring reliable Agentic AI systems using Microsoft Agent Framework, Python, MCP, multi-agent orchestration, context engineering, evaluation, and observability. Developed through the IIT Bombay Agentic AI Workshop 2026.
+- 🏠 **[Real Estate Price Prediction Dashboard](https://github.com/stds9308Rohan/RealEstate-Price-Prediction-Dashboard)** — End-to-end machine learning project for house price prediction using Python, Random Forest, and Scikit-learn.
+- ❤️ **[Heart Disease Analysis & Dashboard](https://github.com/stds9308Rohan/Heart-disease-Analysis-with-Dashboard)** — Data analysis, statistical visualization, correlation analysis, and an interactive Tkinter-based heart disease risk assessment application.
+- 📚 **[My Data Science Journey](https://github.com/stds9308Rohan/my-data-science-journey)** — Documenting hands-on learning in Python, NumPy, Pandas, SQL, Statistics, Machine Learning, and problem-solving.
+- 💻 **[Complete DSA in Python](https://github.com/stds9308Rohan/Complete-DSA-in-Python)** — Building a structured collection of Data Structures and Algorithms implementations using Python.
+
+## 🏆 Achievements & Experiences
+
+- 🎓 B.Sc. Data Science & Artificial Intelligence — B.K. Birla College (Autonomous), University of Mumbai.
+- 📈 **Academic Rank 3 — Semester II**, with 9.73 SGPA.
+- 🚀 **IIT Bombay 2026** — Agentic AI Workshop, AI Summit & Engineering Unite experience.
+- 🏅 **Hackverse 2026** — 12-Hour National-Level Hackathon participant.
+- 🌐 **GlobeX-AI** — Hackathon participant, contributing to frontend development and UI/UX.
+- 🇮🇳 **Smart India Hackathon (SIH)** — Team Vanguard, working on VIRANIKOSH, an AI-powered cultural heritage preservation platform; selected for Round 1.
+
+**Always learning, engineering, and building technology that solves real-world problems.**
 ---
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
