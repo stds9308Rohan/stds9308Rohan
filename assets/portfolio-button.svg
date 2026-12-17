@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="28" viewBox="0 0 150 28" role="img" aria-labelledby="title">
+  <title id="title">Portfolio</title>
+  <defs>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-80%" width="160%" height="260%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="148" height="26" rx="5" fill="#17102B" stroke="#A78BFA" stroke-width="1"/>
+  <rect x="1" y="1" width="148" height="26" rx="5" fill="url(#violet)" opacity=".16"/>
+  <path d="M15 8 L15 20 L24 14 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" filter="url(#glow)"/>
+  <text x="34" y="18.2" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.05">PORTFOLIO</text>
+  <rect x="1" y="1" width="148" height="26" rx="5" fill="none" stroke="#C4B5FD" stroke-width=".8" opacity=".65">
+    <animate attributeName="opacity" values=".28;.8;.28" dur="2.8s" repeatCount="indefinite"/>
+  </rect>
+</svg>
