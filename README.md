@@ -47,7 +47,7 @@
 
 **Data Science & AI Student** • **Frontend Developer** • **Machine Learning** • **Agentic AI** • **Data Engineering**
 
-<sub>📍 Dombivli / Mumbai, India &nbsp;•&nbsp; 🎓 B.Sc. Data Science & AI (CGPA 9.3 / 10) &nbsp;•&nbsp; 🏃 Competitive Sprinter</sub>
+<sub>📍 Dombivli / Mumbai, India &nbsp;•&nbsp; 🎓 B.Sc. Data Science & AI (CGPA 9.4 / 10) &nbsp;•&nbsp; 🏃 Competitive Sprinter</sub>
 
 </div>
 
@@ -86,14 +86,13 @@
 
 Studying **Data Science, Artificial Intelligence, Mathematics and Statistics**, with coursework in Python Programming, SQL, Data Analysis, Design & Analysis of Algorithms, and Machine Learning foundations.
 
-- **CGPA:** 9.24 / 10
+- **CGPA:** 9.4 / 10
 - **Academic focus:** Applied learning through projects, frontend development, and practical AI/data applications
 
 </td>
 <td width="36%" align="center" valign="middle">
 
-<img src="https://img.shields.io/badge/CGPA-9.24%20%2F%2010-06B6D4?style=for-the-badge&labelColor=0F172A" alt="CGPA 9.24/10" /><br><br>
-<img src="https://img.shields.io/badge/SGPA-9.73-8B5CF6?style=for-the-badge&labelColor=0F172A" alt="SGPA 9.73" /><br><br>
+<img src="https://img.shields.io/badge/CGPA-9.4%20%2F%2010-06B6D4?style=for-the-badge&labelColor=0F172A" alt="CGPA 9.4/10" /><br><br>
 <img src="https://img.shields.io/badge/SEM%20II-RANK%203-F59E0B?style=for-the-badge&labelColor=0F172A" alt="Rank 3 Semester II" /><br><br>
 <img src="https://img.shields.io/badge/HACKATHONS-5%C3%97-EC4899?style=for-the-badge&labelColor=0F172A" alt="5x Hackathon Experience" />
 
