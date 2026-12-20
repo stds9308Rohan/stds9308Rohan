@@ -82,22 +82,23 @@
 <td width="64%" valign="top">
 
 ### B.Sc. in Data Science & Artificial Intelligence
-**B.K. Birla College (Autonomous), Kalyan · University of Mumbai**
+**B.K. Birla College (Autonomous), Kalyan · University of Mumbai**  
+**Second Year (Semester III) · Expected Graduation: April 2028**
 
-Core coursework spans **Statistics, Python Programming, Data Analysis, SQL, Design & Analysis of Algorithms, and Machine Learning Foundations**, backed by hands-on projects, workshops, and national hackathons.
+Studying **Data Science, Artificial Intelligence, Mathematics and Statistics**, with coursework in Python Programming, SQL, Data Analysis, Design & Analysis of Algorithms, and Machine Learning foundations.
 
-- 🏛️ **IIT Bombay (2026)** — Agentic AI Workshop & AI Summit attendee
-- 💻 **Hackverse (2026)** — 12-Hour National-Level Hackathon participant
-- 🚀 **Smart India Hackathon (SIH)** — *VIRANIKOSH* (Team Vanguard, Round 1)
-- 🏃 **Athletics** — Competitive Sprinter since 2014 · DSO U19 4×100m Relay (2nd, 2023)
+- **Semester I SGPA:** 8.73 / 10
+- **Semester II SGPA:** 9.73 / 10 · **College Rank: 3**
+- **Current CGPA:** 9.24 / 10
+- **Focus:** Applied learning through academic projects, frontend development, and practical AI/data applications
 
 </td>
 <td width="36%" align="center" valign="middle">
 
-<img src="https://img.shields.io/badge/CGPA-9.3%20%2F%2010-06B6D4?style=for-the-badge&labelColor=0F172A" alt="CGPA 9.3/10" /><br><br>
-<img src="https://img.shields.io/badge/SGPA-9.36-8B5CF6?style=for-the-badge&labelColor=0F172A" alt="SGPA 9.36" /><br><br>
+<img src="https://img.shields.io/badge/CGPA-9.24%20%2F%2010-06B6D4?style=for-the-badge&labelColor=0F172A" alt="CGPA 9.24/10" /><br><br>
+<img src="https://img.shields.io/badge/SGPA-9.73-8B5CF6?style=for-the-badge&labelColor=0F172A" alt="SGPA 9.73" /><br><br>
 <img src="https://img.shields.io/badge/SEM%20II-RANK%203-F59E0B?style=for-the-badge&labelColor=0F172A" alt="Rank 3 Semester II" /><br><br>
-<img src="https://img.shields.io/badge/HACKATHONS-3%C3%97-EC4899?style=for-the-badge&labelColor=0F172A" alt="3x Hackathon Participant" />
+<img src="https://img.shields.io/badge/HACKATHONS-5%C3%97-EC4899?style=for-the-badge&labelColor=0F172A" alt="5x Hackathon Experience" />
 
 </td>
 </tr>
