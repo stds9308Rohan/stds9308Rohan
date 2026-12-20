@@ -45,7 +45,7 @@
 
 ### 🚀 Building Intelligent Systems from Data
 
-**Data Science & AI Student** • **Machine Learning** • **Agentic AI** • **Data Engineering** • **MLOps & DevOps**
+**Data Science & AI Student** • **Frontend Developer** • **Machine Learning** • **Agentic AI** • **Data Engineering**
 
 <sub>📍 Dombivli / Mumbai, India &nbsp;•&nbsp; 🎓 B.Sc. Data Science & AI (CGPA 9.3 / 10) &nbsp;•&nbsp; 🏃 Competitive Sprinter</sub>
 
