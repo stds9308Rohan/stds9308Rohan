@@ -13,8 +13,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: profile-analytics
-  cancel-in-progress: true
+  group: analytics-bot-push
+  cancel-in-progress: false
 
 jobs:
   generate:
@@ -40,6 +40,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/profile-analytics.svg assets/activity-graph.svg
             git commit -m "chore: refresh GitHub profile analytics"
+            git pull --rebase origin main
             git push
           else
             echo "Dashboard is already up to date."
