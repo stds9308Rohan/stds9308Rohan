@@ -82,15 +82,12 @@
 <td width="64%" valign="top">
 
 ### B.Sc. in Data Science & Artificial Intelligence
-**B.K. Birla College (Autonomous), Kalyan · University of Mumbai**  
-**Second Year (Semester III) · Expected Graduation: April 2028**
+**B.K. Birla College (Autonomous), Kalyan · University of Mumbai**
 
 Studying **Data Science, Artificial Intelligence, Mathematics and Statistics**, with coursework in Python Programming, SQL, Data Analysis, Design & Analysis of Algorithms, and Machine Learning foundations.
 
-- **Semester I SGPA:** 8.73 / 10
-- **Semester II SGPA:** 9.73 / 10 · **College Rank: 3**
-- **Current CGPA:** 9.24 / 10
-- **Focus:** Applied learning through academic projects, frontend development, and practical AI/data applications
+- **CGPA:** 9.24 / 10
+- **Academic focus:** Applied learning through projects, frontend development, and practical AI/data applications
 
 </td>
 <td width="36%" align="center" valign="middle">
