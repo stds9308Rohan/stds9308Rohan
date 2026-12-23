@@ -47,7 +47,7 @@
 
 **Data Science & AI Student** • **Frontend Developer** • **Machine Learning** • **Agentic AI** • **Data Engineering**
 
-<sub>📍 Dombivli / Mumbai, India &nbsp;•&nbsp; 🎓 B.Sc. Data Science & AI (CGPA 9.4 / 10) &nbsp;•&nbsp; 🏃 Competitive Sprinter</sub>
+<sub>📍 Dombivli(E)/ Mumbai, India &nbsp;•&nbsp; 🎓 B.Sc. Data Science (CGPA 9.4 / 10) &nbsp;•&nbsp;  Competitive Sprinter</sub>
 
 </div>
 
