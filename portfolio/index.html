@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="theme-color" content="#050816" />
-<meta name="description" content="Rohan Naik — Data Science & AI student building Machine Learning systems, Agentic AI runtimes, geospatial platforms, and data-driven products." />
-<meta property="og:title" content="Rohan Naik — AI, Data Science & Engineering Portfolio" />
-<meta property="og:description" content="Explore STORMX, Agent Harness Engineering, ML dashboards, live GitHub analytics, and achievements by Rohan Naik." />
+<meta name="theme-color" content="#050816" id="themeColorMeta" />
+<meta name="description" content="Rohan Naik — Data Science & AI student and competitive sprinter since 2014. 33 total achievements, 7× District Winner, 3× DSO Champion, and Zonal Records." />
+<meta property="og:title" content="Rohan Naik — AI Portfolio &amp; Athletics Showcase" />
+<meta property="og:description" content="Two worlds, one discipline. Switch between Rohan Naik's Data Science & AI portfolio and his refined Track & Field Athletics showcase (2014–2026)." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://stds9308rohan.github.io/stds9308Rohan/" />
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/228223977?v=4" />
 <meta name="twitter:card" content="summary_large_image" />
-<title>Rohan Naik — AI, Data Science &amp; Engineering Portfolio</title>
+<title>Rohan Naik — AI Portfolio &amp; Athletics Showcase</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2306b6d4'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050816'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='url(%23g)'%3ERN%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
 :root{
+  /* Academics Dark Tech Palette (preserved) */
   --bg:#050816;
   --surface:rgba(15,23,42,.72);
   --surface-strong:rgba(15,23,42,.92);
@@ -32,7 +33,26 @@
   --emerald:#10b981;
   --grad:linear-gradient(100deg,#38bdf8 0%,#a78bfa 48%,#f472b6 100%);
   --grad-btn:linear-gradient(120deg,#06b6d4 0%,#7c3aed 55%,#ec4899 100%);
+
+  /* Athletics Light Tone (White) + Dark Tone (Pink-Red Track) */
+  --tr-white:#FFFFFF;
+  --tr-soft:#FAF5F6;
+  --tr-blush:#F9E9EE;
+  --tr-blush-2:#F2D4DD;
+  --tr-line:#EAD6DC;
+  --tr-line-strong:#DFBEC8;
+  --tr-pinkred:#B51F47;
+  --tr-pinkred-dark:#8F1637;
+  --tr-pinkred-deep:#630E26;
+  --tr-pinkred-bright:#CE2C58;
+  --tr-ink:#260B14;
+  --tr-muted:#6C4F58;
+  --tr-gold:#9C7228;
+  --tr-gold-soft:#F7EFE0;
+  --tr-shadow:0 12px 36px rgba(143,22,55,.06);
+  --tr-shadow-hover:0 18px 46px rgba(143,22,55,.12);
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{
@@ -42,7 +62,14 @@ body{
   font-family:"Manrope",system-ui,-apple-system,sans-serif;
   line-height:1.6;
   overflow-x:hidden;
+  transition:background-color .4s ease,color .4s ease;
 }
+body[data-mode="athletics"]{
+  background:var(--tr-white);
+  color:var(--tr-ink);
+}
+
+/* Backgrounds (Academics only; Athletics is crisp architectural white) */
 .bg-aurora{
   position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
@@ -51,54 +78,133 @@ body{
     radial-gradient(ellipse 48% 42% at 62% 85%,rgba(236,72,153,.14),transparent 60%),
     radial-gradient(ellipse 40% 35% at 20% 78%,rgba(16,185,129,.11),transparent 60%),
     #050816;
+  transition:opacity .45s ease;
 }
 .bg-grid{
   position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;
   background-image:linear-gradient(rgba(148,163,184,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.18) 1px,transparent 1px);
   background-size:48px 48px;
   mask-image:radial-gradient(ellipse at 50% 35%,#000 30%,transparent 85%);
+  transition:opacity .45s ease;
 }
+body[data-mode="athletics"] .bg-aurora,
+body[data-mode="athletics"] .bg-grid{opacity:0}
+
+/* Calm View Transition */
+.view-pane{display:none}
+.view-pane.active{display:block;animation:calmEnter .48s cubic-bezier(.22,1,.36,1)}
+@keyframes calmEnter{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
 .mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);font-weight:600}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* Header */
+/* ======================== HEADER / NAV ======================== */
 .nav{
-  position:sticky;top:0;z-index:40;
-  background:rgba(5,8,22,.78);
+  position:sticky;top:0;z-index:50;
+  background:rgba(5,8,22,.82);
   backdrop-filter:blur(18px);
   border-bottom:1px solid var(--line);
+  transition:background .35s ease,border-color .35s ease;
 }
-.nav-in{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.02em}
+body[data-mode="athletics"] .nav{
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--tr-line);
+}
+.nav-in{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.02em;flex-shrink:0}
 .brand-badge{
   width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
   background:linear-gradient(135deg,rgba(6,182,212,.22),rgba(139,92,246,.28));
   border:1px solid rgba(56,189,248,.45);
-  font-size:13px;font-weight:800;color:#fff;
+  font-size:13px;font-weight:800;color:#fff;transition:.35s ease;
 }
-.nav-links{display:flex;gap:26px;font-size:13px;font-weight:600;color:var(--muted)}
+body[data-mode="athletics"] .brand{color:var(--tr-ink)}
+body[data-mode="athletics"] .brand-badge{
+  background:var(--tr-pinkred);
+  border-color:var(--tr-pinkred);
+  color:#fff;
+}
+body[data-mode="athletics"] .brand-last{
+  background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--tr-pinkred);
+}
+
+/* Segmented Mode Switcher */
+.mode-switch{
+  position:relative;display:inline-grid;grid-template-columns:1fr 1fr;
+  padding:4px;border-radius:999px;
+  background:rgba(15,23,42,.88);
+  border:1px solid rgba(148,163,184,.25);
+  flex-shrink:0;
+  transition:background .35s ease,border-color .35s ease;
+}
+body[data-mode="athletics"] .mode-switch{
+  background:var(--tr-blush);
+  border-color:var(--tr-line-strong);
+}
+.mode-thumb{
+  position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);
+  border-radius:999px;
+  background:var(--grad-btn);
+  box-shadow:0 3px 14px rgba(139,92,246,.35);
+  transition:transform .38s cubic-bezier(.22,1,.36,1),background .35s ease,box-shadow .35s ease;
+  pointer-events:none;
+}
+body[data-mode="athletics"] .mode-thumb{
+  transform:translateX(100%);
+  background:var(--tr-pinkred);
+  box-shadow:0 4px 14px rgba(181,31,71,.28);
+}
+.mode-btn{
+  position:relative;z-index:1;border:0;background:transparent;
+  color:#94a3b8;font:700 12px "Manrope",sans-serif;letter-spacing:.02em;
+  padding:7px 16px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:color .25s ease;white-space:nowrap;
+}
+.mode-btn.active{color:#fff}
+.mode-btn:hover:not(.active){color:#e2e8f0}
+body[data-mode="athletics"] .mode-btn:not(.active){color:var(--tr-muted)}
+body[data-mode="athletics"] .mode-btn:hover:not(.active){color:var(--tr-pinkred)}
+
+.nav-links{display:flex;gap:24px;font-size:13px;font-weight:600;color:var(--muted)}
+body[data-mode="athletics"] .nav-links{color:var(--tr-muted)}
 .nav-links a{transition:.2s;position:relative;padding:4px 0}
 .nav-links a:hover{color:#fff}
+body[data-mode="athletics"] .nav-links a:hover{color:var(--tr-pinkred)}
 .nav-links a:after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
   background:var(--grad);transform:scaleX(0);transition:.25s;transform-origin:left;
 }
+body[data-mode="athletics"] .nav-links a:after{background:var(--tr-pinkred)}
 .nav-links a:hover:after{transform:scaleX(1)}
+.nav-links[hidden]{display:none}
+
 .nav-cta{
   padding:9px 16px;border-radius:9px;font-size:12px;font-weight:700;
   background:var(--grad-btn);color:#fff;border:0;cursor:pointer;
-  box-shadow:0 6px 24px rgba(139,92,246,.32);transition:.25s;
+  box-shadow:0 6px 20px rgba(139,92,246,.28);transition:.25s;white-space:nowrap;
 }
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(236,72,153,.38)}
-.menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:8px;width:40px;height:40px;cursor:pointer;font-size:18px}
-.mobile-menu{display:none;flex-direction:column;gap:8px;padding:12px 20px 20px;border-top:1px solid var(--line);background:rgba(5,8,22,.96)}
+body[data-mode="athletics"] .nav-cta{
+  background:var(--tr-pinkred);box-shadow:0 4px 14px rgba(181,31,71,.2);
+}
+body[data-mode="athletics"] .nav-cta:hover{background:var(--tr-pinkred-dark);box-shadow:0 6px 18px rgba(181,31,71,.28)}
+.nav-cta:hover{transform:translateY(-1px)}
+
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:8px;width:40px;height:40px;cursor:pointer;font-size:18px;flex-shrink:0}
+body[data-mode="athletics"] .menu-btn{border-color:var(--tr-line-strong);color:var(--tr-ink)}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:12px 20px 18px;border-top:1px solid var(--line);background:rgba(5,8,22,.96)}
+body[data-mode="athletics"] .mobile-menu{background:#fff;border-top-color:var(--tr-line)}
 .mobile-menu.open{display:flex}
 .mobile-menu a{padding:10px 8px;font-size:14px;font-weight:600;color:#cbd5e1;border-bottom:1px solid rgba(148,163,184,.08)}
+body[data-mode="athletics"] .mobile-menu a{color:var(--tr-ink);border-bottom-color:var(--tr-line)}
 
-/* Hero */
+/* ======================== ACADEMICS STYLES (preserved) ======================== */
 .hero{padding:76px 0 80px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
 .pill{
   display:inline-flex;align-items:center;gap:10px;
@@ -107,16 +213,13 @@ button{font-family:inherit}
   font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:#6ee7b7;margin-bottom:22px;
 }
 .dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 12px #10b981;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.35;transform:scale(.85)}}
-h1{
+@keyframes pulse{50%{opacity:.4;transform:scale(.85)}}
+.hero h1{
   font-family:"Space Grotesk",sans-serif;
   font-size:clamp(42px,6.2vw,72px);
   line-height:1.03;letter-spacing:-.04em;margin:0 0 18px;font-weight:700;
 }
-.role-line{
-  min-height:28px;font:600 15px "JetBrains Mono",monospace;
-  color:var(--sky);margin:0 0 20px;display:flex;align-items:center;gap:6px;
-}
+.role-line{min-height:28px;font:600 15px "JetBrains Mono",monospace;color:var(--sky);margin:0 0 20px;display:flex;align-items:center;gap:6px}
 .cursor{display:inline-block;width:2px;height:18px;background:var(--pink);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .intro{max-width:590px;color:#cbd5e1;font-size:16px;line-height:1.8;margin:0 0 28px}
@@ -128,20 +231,23 @@ h1{
   transition:.25s;
 }
 .btn.primary{background:var(--grad-btn);border-color:transparent;box-shadow:0 10px 28px rgba(139,92,246,.34)}
-.btn:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.6)}
+.btn.passion-btn{
+  background:rgba(181,31,71,.16);
+  border-color:rgba(206,44,88,.5);color:#ffd5e0;
+}
+.btn.passion-btn:hover{
+  background:var(--tr-pinkred);border-color:var(--tr-pinkred);color:#fff;
+  box-shadow:0 10px 26px rgba(181,31,71,.35);
+}
+.btn:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.6)}
 .btn.primary:hover{box-shadow:0 14px 34px rgba(236,72,153,.42)}
-.kpi-strip{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:600px;
-}
-.kpi{
-  padding:14px 15px;border-radius:14px;background:var(--surface);
-  border:1px solid var(--line);position:relative;overflow:hidden;
-}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:600px}
+.kpi{padding:14px 15px;border-radius:14px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
 .kpi:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--c,var(--cyan))}
 .kpi strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700;line-height:1.2}
 .kpi span{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 
-/* Hero visual */
 .avatar-stage{position:relative;display:grid;place-items:center;min-height:400px}
 .ring{
   position:relative;width:min(320px,74vw);aspect-ratio:1;border-radius:50%;
@@ -150,10 +256,7 @@ h1{
   animation:spinGlow 16s linear infinite;
 }
 @keyframes spinGlow{to{filter:hue-rotate(30deg)}}
-.ring-inner{
-  width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0b1124;
-  border:6px solid #050816;display:grid;place-items:center;
-}
+.ring-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0b1124;border:6px solid #050816;display:grid;place-items:center}
 .ring-inner img{width:100%;height:100%;object-fit:cover;display:block}
 .float-chip{
   position:absolute;padding:9px 14px;border-radius:11px;
@@ -166,63 +269,35 @@ h1{
 .fc2{bottom:16%;left:-6%;--c:rgba(167,139,250,.55);animation-delay:-1.8s}
 .fc3{bottom:2%;right:2%;--c:rgba(244,114,182,.55);animation-delay:-3.2s}
 .fc4{top:20%;left:-4%;--c:rgba(52,211,153,.55);animation-delay:-.9s}
-@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
 
-/* Sections */
 .section{padding:84px 0;border-top:1px solid var(--line)}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
 .sec-head h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;margin:8px 0 0}
 .sec-sub{max-width:460px;color:var(--muted);font-size:14px;margin:0}
-
-/* Filter Tabs */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.filter-btn{
-  padding:8px 16px;border-radius:999px;border:1px solid var(--line);
-  background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:.2s;
-}
+.filter-btn{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
 .filter-btn:hover{color:#fff;border-color:rgba(148,163,184,.4)}
 .filter-btn.active{background:var(--grad-btn);color:#fff;border-color:transparent;box-shadow:0 6px 20px rgba(139,92,246,.32)}
-
-/* Project Grid */
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.proj{
-  position:relative;overflow:hidden;border-radius:18px;padding:24px;
-  background:var(--surface-strong);border:1px solid var(--line);
-  display:flex;flex-direction:column;transition:.3s;
-}
-.proj:before{
-  content:"";position:absolute;top:0;left:0;right:0;height:3px;
-  background:var(--accent,var(--grad));
-}
-.proj:after{
-  content:"";position:absolute;width:200px;height:200px;border-radius:50%;
-  right:-90px;top:-100px;background:var(--glow,rgba(6,182,212,.22));filter:blur(42px);pointer-events:none;
-}
-.proj:hover{transform:translateY(-6px);border-color:var(--accent-solid,rgba(56,189,248,.6));box-shadow:0 20px 48px rgba(0,0,0,.4)}
+.proj{position:relative;overflow:hidden;border-radius:18px;padding:24px;background:var(--surface-strong);border:1px solid var(--line);display:flex;flex-direction:column;transition:.3s}
+.proj:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--grad))}
+.proj:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:-90px;top:-100px;background:var(--glow,rgba(6,182,212,.22));filter:blur(42px);pointer-events:none}
+.proj:hover{transform:translateY(-5px);border-color:var(--accent-solid,rgba(56,189,248,.6));box-shadow:0 20px 48px rgba(0,0,0,.4)}
 .proj-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;position:relative}
-.proj-icon{
-  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
-  font-size:22px;background:rgba(255,255,255,.05);border:1px solid var(--line);
-}
+.proj-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .proj-stats{display:flex;gap:10px;font:600 11px "JetBrains Mono",monospace;color:#cbd5e1}
 .proj h3{font-family:"Space Grotesk",sans-serif;font-size:20px;margin:0 0 8px;letter-spacing:-.02em}
 .proj p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 18px;flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.tag{
-  padding:4px 9px;border-radius:6px;font:600 10px "JetBrains Mono",monospace;
-  background:rgba(255,255,255,.05);border:1px solid var(--line);color:#e2e8f0;
-}
+.tag{padding:4px 9px;border-radius:6px;font:600 10px "JetBrains Mono",monospace;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#e2e8f0}
 .proj-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(148,163,184,.12)}
 .proj-link{font-size:12px;font-weight:700;color:var(--sky);display:inline-flex;align-items:center;gap:6px}
 .proj-link:hover{color:#fff}
 .proj-date{font:500 10px "JetBrains Mono",monospace;color:#64748b}
 
-/* Analytics */
 .analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{
-  background:var(--surface-strong);border:1px solid var(--line);border-radius:20px;
-  padding:26px;position:relative;overflow:hidden;
-}
+.card{background:var(--surface-strong);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden}
 .card h3{font-family:"Space Grotesk",sans-serif;font-size:19px;margin:0 0 4px}
 .card .sub{font-size:12px;color:var(--muted);margin:0 0 20px}
 .donut-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center}
@@ -230,9 +305,7 @@ h1{
 .donut-box svg{width:100%;height:100%;overflow:visible}
 .donut-slice{cursor:pointer;transition:transform .2s,opacity .2s;transform-origin:110px 110px}
 .donut-slice:hover{opacity:1;filter:brightness(1.18)}
-.donut-center{
-  position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;
-}
+.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
 .donut-center strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:26px;line-height:1.1}
 .donut-center small{font:600 10px "JetBrains Mono",monospace;color:var(--sky);letter-spacing:.1em;text-transform:uppercase}
 .legend{flex:1;min-width:190px;display:flex;flex-direction:column;gap:12px}
@@ -241,35 +314,20 @@ h1{
 .leg-bar{grid-column:1 / -1;height:6px;border-radius:99px;background:#1e293b;overflow:hidden;margin-top:-6px}
 .leg-bar i{display:block;height:100%;border-radius:99px}
 .chart-svg{width:100%;height:240px;display:block}
-.chart-tip{
-  margin-top:10px;min-height:24px;font:600 12px "JetBrains Mono",monospace;
-  color:#e2e8f0;display:flex;justify-content:space-between;align-items:center;
-}
+.chart-tip{margin-top:10px;min-height:24px;font:600 12px "JetBrains Mono",monospace;color:#e2e8f0;display:flex;justify-content:space-between;align-items:center}
 .prof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .prof{padding:16px;border-radius:14px;background:rgba(30,41,59,.45);border:1px solid var(--line)}
 .prof-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:10px}
 .prof-track{height:8px;border-radius:99px;background:#0f172a;overflow:hidden}
 .prof-fill{height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.22,1,.36,1)}
 .visible .prof-fill{width:var(--w)}
-
-/* Skills */
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.skill-card{
-  padding:22px;border-radius:16px;background:var(--surface-strong);
-  border:1px solid var(--line);border-top:3px solid var(--sc,var(--cyan));
-}
+.skill-card{padding:22px;border-radius:16px;background:var(--surface-strong);border:1px solid var(--line);border-top:3px solid var(--sc,var(--cyan))}
 .skill-card h3{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .skill-pills{display:flex;flex-wrap:wrap;gap:7px}
-.skill-pills span{
-  padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;
-  background:rgba(255,255,255,.04);border:1px solid var(--line);color:#e2e8f0;
-}
-
-/* About & Timeline */
+.skill-pills span{padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#e2e8f0}
 .split{display:grid;grid-template-columns:1fr 1.1fr;gap:42px;align-items:start}
-.about-card{
-  padding:28px;border-radius:20px;background:var(--surface-strong);border:1px solid var(--line);
-}
+.about-card{padding:28px;border-radius:20px;background:var(--surface-strong);border:1px solid var(--line)}
 .about-card p{color:#cbd5e1;font-size:14.5px;line-height:1.85;margin:0 0 14px}
 .highlight-badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
 .hb{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
@@ -277,555 +335,2083 @@ h1{
 .hb small{font-size:11px;color:var(--muted)}
 .timeline{border-left:2px solid rgba(139,92,246,.35);padding-left:24px;display:flex;flex-direction:column;gap:22px}
 .event{position:relative}
-.event:before{
-  content:"";position:absolute;left:-31px;top:5px;width:12px;height:12px;border-radius:50%;
-  background:var(--ec,var(--cyan));box-shadow:0 0 14px var(--ec,var(--cyan));border:2px solid #050816;
-}
+.event:before{content:"";position:absolute;left:-31px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--ec,var(--cyan));box-shadow:0 0 14px var(--ec,var(--cyan));border:2px solid #050816}
 .event small{font:700 10px "JetBrains Mono",monospace;color:var(--ec,var(--sky));letter-spacing:.1em}
 .event h3{margin:4px 0;font-size:16px}
 .event p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
-
-/* Contact */
 .contact-box{
   padding:56px 32px;border-radius:24px;text-align:center;
-  background:
-    radial-gradient(ellipse at 20% 20%,rgba(6,182,212,.18),transparent 50%),
-    radial-gradient(ellipse at 85% 80%,rgba(236,72,153,.18),transparent 50%),
-    var(--surface-strong);
+  background:radial-gradient(ellipse at 20% 20%,rgba(6,182,212,.18),transparent 50%),radial-gradient(ellipse at 85% 80%,rgba(236,72,153,.18),transparent 50%),var(--surface-strong);
   border:1px solid rgba(139,92,246,.35);
 }
 .contact-box h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,4.8vw,50px);margin:10px 0 12px;letter-spacing:-.03em}
 .contact-box p{max-width:540px;margin:0 auto 28px;color:#cbd5e1;font-size:15px}
 .contact-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ===================================================================== */
+/*        ATHLETICS MODE — ELEGANT WHITE + PINK-RED TRACK THEME          */
+/* ===================================================================== */
+.ath-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:10px;font-size:13px;font-weight:700;
+  cursor:pointer;transition:transform .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease;
+  border:1px solid transparent;letter-spacing:.01em;
+}
+.ath-btn.primary{
+  background:var(--tr-pinkred);color:#fff;
+  box-shadow:0 8px 22px rgba(181,31,71,.2);
+}
+.ath-btn.primary:hover{
+  background:var(--tr-pinkred-dark);transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(181,31,71,.28);
+}
+.ath-btn.outline{
+  background:#fff;color:var(--tr-pinkred);
+  border-color:var(--tr-line-strong);
+}
+.ath-btn.outline:hover{
+  border-color:var(--tr-pinkred);background:var(--tr-blush);transform:translateY(-2px);
+}
+.ath-btn.on-dark{
+  background:#fff;color:var(--tr-pinkred-dark);border-color:#fff;
+}
+.ath-btn.on-dark:hover{background:var(--tr-blush);transform:translateY(-2px)}
+.ath-btn.on-dark-ghost{
+  background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.32);
+}
+.ath-btn.on-dark-ghost:hover{background:rgba(255,255,255,.18);border-color:#fff;transform:translateY(-2px)}
+
+.ath-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font:700 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tr-pinkred);
+}
+.ath-eyebrow:before{content:"";width:18px;height:2px;background:var(--tr-pinkred);border-radius:2px}
+.ath-eyebrow.light{color:#ffd6e0}
+.ath-eyebrow.light:before{background:#ffd6e0}
+
+/* Hero — Airy White Canvas + Clean Editorial Portrait */
+.ath-hero-wrap{background:#fff;position:relative;overflow:hidden}
+.ath-hero-wrap:after{
+  content:"";position:absolute;top:-120px;right:-140px;width:540px;height:540px;
+  border-radius:50%;border:1.5px solid rgba(181,31,71,.07);pointer-events:none;
+}
+.ath-hero-wrap:before{
+  content:"";position:absolute;top:-60px;right:-80px;width:420px;height:420px;
+  border-radius:50%;border:1px solid rgba(181,31,71,.055);pointer-events:none;
+}
+.ath-hero{
+  position:relative;z-index:1;
+  padding:56px 0 68px;
+  display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center;
+}
+.ath-status-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:var(--tr-blush);border:1px solid var(--tr-line-strong);
+  font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--tr-pinkred-dark);
+  margin-bottom:22px;text-transform:uppercase;
+}
+.ath-status-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--tr-pinkred);
+}
+.ath-hero h1{
+  font-family:"Space Grotesk",sans-serif;font-weight:700;
+  font-size:clamp(42px,5.8vw,68px);line-height:1.03;letter-spacing:-.035em;
+  color:var(--tr-ink);margin:0 0 18px;
+}
+.ath-hero h1 .accent{color:var(--tr-pinkred)}
+.ath-lead{
+  max-width:540px;font-size:16px;line-height:1.8;color:var(--tr-muted);margin:0 0 24px;
+}
+.ath-lead strong{color:var(--tr-ink);font-weight:700}
+.ath-spec-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.ath-spec-chip{
+  padding:6px 12px;border-radius:8px;
+  background:var(--tr-soft);border:1px solid var(--tr-line);
+  font:600 11.5px "JetBrains Mono",monospace;color:var(--tr-pinkred-dark);
+  letter-spacing:.03em;
+}
+.ath-hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Hero Portrait Card (clean gallery mat) */
+.portrait-stage{display:flex;justify-content:center}
+.portrait-card{
+  position:relative;width:min(395px,100%);
+  padding:12px;border-radius:24px;
+  background:#fff;
+  border:1px solid var(--tr-line);
+  box-shadow:0 24px 60px rgba(143,22,55,.11);
+  cursor:zoom-in;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease;
+}
+.portrait-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--tr-line-strong);
+  box-shadow:0 30px 70px rgba(143,22,55,.16);
+}
+.portrait-img-box{
+  position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#14080c;
+}
+.portrait-img-box img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.portrait-card:hover .portrait-img-box img{transform:scale(1.03)}
+.portrait-caption{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:14px 6px 4px;
+}
+.portrait-caption strong{
+  display:block;font-family:"Space Grotesk",sans-serif;font-size:16px;color:var(--tr-ink);line-height:1.15;
+}
+.portrait-caption small{
+  font:600 10.5px "JetBrains Mono",monospace;color:var(--tr-muted);letter-spacing:.06em;text-transform:uppercase;
+}
+.portrait-zoom-badge{
+  padding:5px 10px;border-radius:7px;
+  background:var(--tr-blush);color:var(--tr-pinkred);
+  font:700 10px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;
+  flex-shrink:0;
+}
+
+/* Signature Pink-Red Track Career Stats Strip (Dark Tone = Pink-Red) */
+.career-strip{
+  background:linear-gradient(125deg,var(--tr-pinkred-dark) 0%,var(--tr-pinkred) 55%,#C42550 100%);
+  color:#fff;
+  position:relative;overflow:hidden;
+}
+.career-strip:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.11;
+  background:repeating-linear-gradient(90deg,transparent 0,transparent 118px,#fff 118px,#fff 119px);
+}
+.career-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.career-cell{
+  padding:34px 26px;text-align:center;
+  border-right:1px solid rgba(255,255,255,.16);
+}
+.career-cell:last-child{border-right:0}
+.career-cell strong{
+  display:block;font-family:"Space Grotesk",sans-serif;font-weight:700;
+  font-size:clamp(34px,4vw,46px);line-height:1.05;letter-spacing:-.02em;color:#fff;
+}
+.career-cell span{
+  display:block;margin-top:6px;
+  font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;
+  color:#ffd8e2;
+}
+.career-cell small{
+  display:block;margin-top:3px;font-size:12px;color:rgba(255,255,255,.78);
+}
+
+/* Athletics Sections */
+.ath-sec{padding:86px 0;background:#fff;border-top:1px solid var(--tr-line)}
+.ath-sec.tinted{background:var(--tr-soft)}
+.ath-sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  margin-bottom:38px;flex-wrap:wrap;
+}
+.ath-sec-head h2{
+  font-family:"Space Grotesk",sans-serif;font-weight:700;
+  font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.03em;
+  color:var(--tr-ink);margin:8px 0 0;
+}
+.ath-sec-head h2 .accent{color:var(--tr-pinkred)}
+.ath-sec-sub{max-width:450px;color:var(--tr-muted);font-size:14.5px;margin:0;line-height:1.7}
+
+/* ======================== DRONE VIEW TRACK ANIMATION ======================== */
+.drone-card{
+  background:#fff;
+  border:1px solid var(--tr-line);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:var(--tr-shadow);
+}
+.drone-toolbar{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.drone-label{display:flex;align-items:center;gap:10px}
+.live-rec{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  background:var(--tr-blush);border:1px solid var(--tr-line-strong);
+  font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--tr-pinkred);text-transform:uppercase;
+}
+.live-rec i{
+  width:6px;height:6px;border-radius:50%;background:var(--tr-pinkred);
+  animation:pulse 1.6s ease-in-out infinite;
+}
+.drone-label strong{font-family:"Space Grotesk",sans-serif;font-size:16px;color:var(--tr-ink)}
+.drone-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg-mini{
+  display:inline-flex;padding:3px;border-radius:999px;
+  background:var(--tr-soft);border:1px solid var(--tr-line);
+}
+.seg-mini button{
+  border:0;background:transparent;color:var(--tr-muted);
+  font:700 11px "Manrope",sans-serif;padding:6px 13px;border-radius:999px;cursor:pointer;
+  transition:all .22s ease;
+}
+.seg-mini button.active{
+  background:var(--tr-pinkred);color:#fff;box-shadow:0 3px 10px rgba(181,31,71,.22);
+}
+.seg-mini button:hover:not(.active){color:var(--tr-pinkred)}
+.icon-pill{
+  padding:7px 14px;border-radius:999px;
+  border:1px solid var(--tr-line-strong);background:#fff;color:var(--tr-pinkred-dark);
+  font:700 11px "JetBrains Mono",monospace;cursor:pointer;transition:.2s;
+}
+.icon-pill:hover{background:var(--tr-blush);border-color:var(--tr-pinkred)}
+
+.drone-viewport{
+  position:relative;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,#F5EFEF 0%,#EFE6E9 100%);
+  border:1px solid var(--tr-line);
+  perspective:1250px;
+}
+.drone-stage{
+  width:100%;
+  transform-origin:50% 56%;
+  transition:transform 1.1s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.drone-stage.aerial-drift{
+  animation:droneFloat 20s ease-in-out infinite alternate;
+}
+.drone-stage.tilt{
+  transform:rotateX(36deg) scale(0.96) translateY(-10px);
+}
+.drone-stage.tilt.aerial-drift{
+  animation:droneSweep 18s ease-in-out infinite alternate;
+}
+@keyframes droneFloat{
+  0%{transform:scale(1.0) translate(0px,0px)}
+  100%{transform:scale(1.04) translate(-8px,-4px)}
+}
+@keyframes droneSweep{
+  0%{transform:rotateX(38deg) rotateZ(-3.5deg) scale(.96) translateY(-12px)}
+  50%{transform:rotateX(31deg) rotateZ(0deg) scale(1.01) translateY(-6px)}
+  100%{transform:rotateX(38deg) rotateZ(3.5deg) scale(.96) translateY(-12px)}
+}
+.drone-svg{width:100%;height:auto;display:block}
+.drone-hud-corner{
+  position:absolute;top:14px;left:14px;pointer-events:none;
+  padding:6px 12px;border-radius:8px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border:1px solid var(--tr-line);
+  font:600 10.5px "JetBrains Mono",monospace;color:var(--tr-pinkred-dark);
+  letter-spacing:.06em;
+}
+.drone-hud-info{
+  position:absolute;right:14px;bottom:14px;pointer-events:none;
+  padding:10px 14px;border-radius:12px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border:1px solid var(--tr-line-strong);
+  box-shadow:0 8px 24px rgba(143,22,55,.08);
+  min-width:190px;
+}
+.drone-hud-info small{
+  display:block;font:700 10px "JetBrains Mono",monospace;color:var(--tr-pinkred);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.drone-hud-info strong{
+  display:block;font-family:"Space Grotesk",sans-serif;font-size:20px;color:var(--tr-ink);
+  line-height:1.2;margin-top:2px;
+}
+.drone-hud-info span{font-size:11.5px;color:var(--tr-muted)}
+
+.drone-event-tabs{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center;
+}
+.drone-tab{
+  padding:8px 16px;border-radius:999px;
+  background:var(--tr-soft);border:1px solid var(--tr-line);
+  color:var(--tr-muted);font:700 12px "Manrope",sans-serif;cursor:pointer;
+  transition:all .22s ease;
+}
+.drone-tab:hover{border-color:var(--tr-pinkred);color:var(--tr-pinkred)}
+.drone-tab.active{
+  background:var(--tr-pinkred);color:#fff;border-color:var(--tr-pinkred);
+  box-shadow:0 5px 16px rgba(181,31,71,.22);
+}
+
+/* Lane dimming transitions inside SVG */
+.lane-group{transition:opacity .4s ease}
+.lane-group.dim{opacity:.28}
+.lj-group{transition:opacity .4s ease}
+.lj-group.dim{opacity:.3}
+.landing-pulse{
+  transform-box:fill-box;transform-origin:center;
+  animation:softPing 2.4s ease-out infinite;
+}
+@keyframes softPing{
+  0%{transform:scale(.6);opacity:.85}
+  100%{transform:scale(2.1);opacity:0}
+}
+
+/* ======================== PERSONAL BESTS & SPLIT VISUALIZER ======================== */
+.pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:32px}
+.pb-card{
+  position:relative;overflow:hidden;
+  padding:26px 24px 22px;border-radius:18px;
+  background:#fff;border:1px solid var(--tr-line);
+  box-shadow:var(--tr-shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.pb-card:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--pb-accent,var(--tr-pinkred));
+}
+.pb-card:hover{
+  transform:translateY(-4px);border-color:var(--tr-line-strong);box-shadow:var(--tr-shadow-hover);
+}
+.pb-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}
+.pb-event{font:700 11px "JetBrains Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--tr-muted)}
+.pb-badge{
+  padding:3px 10px;border-radius:999px;
+  background:var(--tr-blush);border:1px solid var(--tr-line-strong);
+  font:700 10px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--tr-pinkred-dark);
+}
+.pb-badge.gold{background:var(--tr-gold-soft);border-color:#E5D2AE;color:var(--tr-gold)}
+.pb-num{
+  font-family:"Space Grotesk",sans-serif;font-weight:700;
+  font-size:clamp(38px,4.2vw,48px);line-height:1;letter-spacing:-.03em;color:var(--tr-ink);
+  display:flex;align-items:baseline;gap:6px;margin-bottom:10px;
+}
+.pb-num small{font:700 13px "JetBrains Mono",monospace;color:var(--tr-pinkred);letter-spacing:.08em}
+.pb-desc{font-size:13.5px;color:var(--tr-muted);margin:0;line-height:1.6}
+
+/* Refined Straightaway Split Comparator */
+.sim-card{
+  background:#fff;border:1px solid var(--tr-line);border-radius:22px;padding:28px;
+  box-shadow:var(--tr-shadow);
+}
+.sim-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sim-head h3{font-family:"Space Grotesk",sans-serif;font-size:21px;color:var(--tr-ink);margin:0}
+.sim-head p{margin:4px 0 0;font-size:13px;color:var(--tr-muted)}
+.sim-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stopwatch{
+  padding:8px 15px;border-radius:10px;
+  background:var(--tr-pinkred-deep);color:#fff;
+  font:700 18px "JetBrains Mono",monospace;letter-spacing:.05em;min-width:116px;text-align:center;
+}
+.signal-tag{
+  padding:6px 12px;border-radius:999px;
+  background:var(--tr-soft);border:1px solid var(--tr-line);
+  font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--tr-muted);
+  min-width:96px;text-align:center;
+}
+.signal-tag.set{background:var(--tr-gold-soft);border-color:#E5D2AE;color:var(--tr-gold)}
+.signal-tag.go{background:var(--tr-blush);border-color:var(--tr-pinkred);color:var(--tr-pinkred)}
+
+.track-straight{
+  position:relative;border-radius:14px;overflow:hidden;
+  background:repeating-linear-gradient(180deg,#B51F47 0px,#B51F47 56px,#A61B40 56px,#A61B40 57px);
+  border:2px solid #961638;
+}
+.track-60m-line{
+  position:absolute;top:0;bottom:0;left:calc(126px + (100% - 166px) * 0.6);width:2px;
+  background:rgba(255,255,255,.78);z-index:1;
+}
+.track-60m-line span{
+  position:absolute;top:5px;left:50%;transform:translateX(-50%);
+  padding:1px 6px;border-radius:4px;background:rgba(99,14,38,.92);
+  font:700 9px "JetBrains Mono",monospace;color:#fff;letter-spacing:.06em;white-space:nowrap;
+}
+.track-finish-line{
+  position:absolute;top:0;bottom:0;right:28px;width:8px;z-index:2;
+  background:repeating-conic-gradient(#fff 0% 25%,#630E26 0% 50%) 50% / 8px 8px;
+}
+.s-lane{
+  position:relative;height:57px;display:flex;align-items:center;
+  border-bottom:1.5px solid rgba(255,255,255,.55);
+}
+.s-lane:last-child{border-bottom:0}
+.s-label{
+  width:126px;flex-shrink:0;height:100%;display:flex;flex-direction:column;justify-content:center;
+  padding:0 12px;background:rgba(99,14,38,.82);
+  border-right:2px solid rgba(255,255,255,.8);z-index:3;
+}
+.s-label b{font-size:12px;font-weight:700;color:#fff;line-height:1.15}
+.s-label small{font:600 10px "JetBrains Mono",monospace;color:#ffd8e2}
+.s-course{position:relative;flex:1;height:100%;margin-right:38px}
+.s-trail{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);height:4px;border-radius:99px;
+  width:0;background:rgba(255,255,255,.82);
+}
+.s-runner{
+  position:absolute;left:0;top:50%;transform:translate(-50%,-50%);
+  width:24px;height:24px;border-radius:50%;
+  background:#fff;border:2px solid var(--tr-pinkred-deep);
+  display:grid;place-items:center;font:800 10px "JetBrains Mono",monospace;color:var(--tr-pinkred-dark);
+  box-shadow:0 2px 8px rgba(0,0,0,.22);z-index:4;
+}
+.s-res{
+  position:absolute;right:-32px;top:50%;transform:translateY(-50%);
+  font:700 10px "JetBrains Mono",monospace;color:var(--tr-pinkred-dark);
+  background:#fff;padding:2px 6px;border-radius:4px;opacity:0;transition:opacity .25s ease;
+  z-index:5;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+.s-res.show{opacity:1}
+.sim-note{margin:12px 0 0;font:500 11px "JetBrains Mono",monospace;color:var(--tr-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ======================== HONORS & MEDALS CABINET ======================== */
+.ath-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.ath-filter-btn{
+  padding:8px 17px;border-radius:999px;
+  border:1px solid var(--tr-line);background:#fff;color:var(--tr-muted);
+  font:700 12px "Manrope",sans-serif;cursor:pointer;transition:.2s;
+}
+.ath-filter-btn:hover{color:var(--tr-pinkred);border-color:var(--tr-pinkred)}
+.ath-filter-btn.active{
+  background:var(--tr-pinkred);color:#fff;border-color:var(--tr-pinkred);
+  box-shadow:0 5px 16px rgba(181,31,71,.2);
+}
+.honors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.honor-card{
+  background:#fff;border:1px solid var(--tr-line);border-radius:20px;
+  overflow:hidden;display:flex;flex-direction:column;cursor:pointer;
+  box-shadow:var(--tr-shadow);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.honor-card:hover{
+  transform:translateY(-4px);border-color:var(--tr-line-strong);box-shadow:var(--tr-shadow-hover);
+}
+.honor-media{
+  position:relative;height:208px;overflow:hidden;
+  background:var(--tr-pinkred);
+  display:grid;place-items:center;
+}
+.honor-media.photo{background:var(--tr-soft);padding:0}
+.honor-media.photo img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.honor-card:hover .honor-media.photo img{transform:scale(1.04)}
+.honor-typographic{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;text-align:center;color:#fff;
+  background:linear-gradient(140deg,var(--tr-pinkred-dark) 0%,var(--tr-pinkred) 100%);
+  position:relative;
+}
+.honor-typographic.blush{
+  background:linear-gradient(140deg,#FFF5F7 0%,var(--tr-blush) 100%);
+  color:var(--tr-pinkred-dark);
+}
+.honor-typographic.deep{
+  background:linear-gradient(140deg,var(--tr-pinkred-deep) 0%,var(--tr-pinkred-dark) 100%);
+}
+.honor-typographic strong{
+  font-family:"Space Grotesk",sans-serif;font-weight:700;
+  font-size:52px;line-height:.98;letter-spacing:-.03em;
+}
+.honor-typographic span{
+  margin-top:8px;font:700 10.5px "JetBrains Mono",monospace;
+  letter-spacing:.14em;text-transform:uppercase;opacity:.85;
+}
+.honor-tag-tl{
+  position:absolute;top:12px;left:12px;
+  padding:4px 10px;border-radius:6px;
+  background:rgba(255,255,255,.94);color:var(--tr-pinkred-dark);
+  font:700 10px "JetBrains Mono",monospace;letter-spacing:.07em;text-transform:uppercase;
+}
+.honor-tag-tr{
+  position:absolute;top:12px;right:12px;
+  padding:4px 10px;border-radius:6px;
+  background:rgba(99,14,38,.86);color:#fff;
+  font:700 10px "JetBrains Mono",monospace;letter-spacing:.05em;
+}
+.honor-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.honor-level{
+  font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--tr-pinkred);margin-bottom:6px;
+}
+.honor-body h3{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:700;color:var(--tr-ink);margin:0 0 8px;line-height:1.22}
+.honor-body p{font-size:13.5px;color:var(--tr-muted);line-height:1.65;margin:0 0 18px;flex:1}
+.honor-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:13px;border-top:1px solid var(--tr-line);
+  font:700 11px "JetBrains Mono",monospace;
+}
+.honor-mark{color:var(--tr-ink)}
+.honor-link{color:var(--tr-pinkred)}
+.cabinet-note{
+  margin-top:20px;text-align:center;font:500 11px "JetBrains Mono",monospace;color:var(--tr-muted);
+}
+
+/* ======================== GALLERY ======================== */
+.gallery-grid{
+  display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:225px 225px;gap:16px;
+}
+.gal-item{
+  position:relative;overflow:hidden;border-radius:18px;cursor:zoom-in;
+  background:#fff;border:1px solid var(--tr-line);box-shadow:var(--tr-shadow);
+}
+.gal-item.featured{grid-row:1 / span 2}
+.gal-item img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.gal-item.featured img{object-position:center top}
+.gal-item:hover img{transform:scale(1.04)}
+.gal-cap{
+  position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(180deg,transparent 55%,rgba(38,11,20,.82) 100%);color:#fff;
+}
+.gal-cap small{font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffd6e0}
+.gal-cap strong{font-family:"Space Grotesk",sans-serif;font-size:17px;line-height:1.2;margin-top:2px}
+
+/* ======================== TIMELINE ======================== */
+.ath-timeline{position:relative;padding-left:34px;display:grid;gap:16px}
+.ath-timeline:before{
+  content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(180deg,var(--tr-pinkred) 0%,#E5A0B3 100%);
+}
+.ath-ev{
+  position:relative;padding:20px 24px;border-radius:16px;
+  background:#fff;border:1px solid var(--tr-line);
+  display:grid;grid-template-columns:138px 1fr auto;gap:18px;align-items:center;
+  box-shadow:var(--tr-shadow);
+  transition:border-color .22s ease,transform .22s ease;
+}
+.ath-ev:hover{border-color:var(--tr-line-strong);transform:translateX(4px)}
+.ath-ev:before{
+  content:"";position:absolute;left:-31px;top:50%;transform:translateY(-50%);
+  width:12px;height:12px;border-radius:50%;
+  background:#fff;border:3px solid var(--tr-pinkred);
+}
+.ath-ev.highlight{background:var(--tr-blush);border-color:var(--tr-line-strong)}
+.ath-ev.highlight:before{background:var(--tr-pinkred)}
+.ath-ev-year{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;color:var(--tr-pinkred);line-height:1.15}
+.ath-ev-body h3{font-family:"Space Grotesk",sans-serif;font-size:17px;color:var(--tr-ink);margin:0 0 3px}
+.ath-ev-body p{margin:0;font-size:13.5px;color:var(--tr-muted);line-height:1.6}
+.ath-ev-tag{
+  padding:5px 11px;border-radius:7px;white-space:nowrap;
+  background:var(--tr-soft);border:1px solid var(--tr-line);
+  font:700 10.5px "JetBrains Mono",monospace;color:var(--tr-pinkred-dark);
+}
+.ath-ev.highlight .ath-ev-tag{background:var(--tr-pinkred);color:#fff;border-color:var(--tr-pinkred)}
+
+/* ======================== DISCIPLINES & CLOSING ======================== */
+.disc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.disc-card{
+  padding:24px;border-radius:18px;background:#fff;border:1px solid var(--tr-line);
+  border-top:3px solid var(--tr-pinkred);box-shadow:var(--tr-shadow);
+}
+.disc-card h3{font-family:"Space Grotesk",sans-serif;font-size:19px;color:var(--tr-ink);margin:0 0 6px}
+.disc-card .d-stat{font:700 12.5px "JetBrains Mono",monospace;color:var(--tr-pinkred);margin-bottom:10px}
+.disc-card p{font-size:13px;color:var(--tr-muted);margin:0 0 16px;line-height:1.6}
+.disc-bar{height:5px;border-radius:99px;background:var(--tr-blush);overflow:hidden}
+.disc-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--tr-pinkred);transition:width 1s cubic-bezier(.22,1,.36,1)}
+.visible .disc-bar i{width:var(--dw)}
+
+.ath-bridge{
+  padding:48px 40px;border-radius:24px;
+  background:linear-gradient(125deg,var(--tr-pinkred-deep) 0%,var(--tr-pinkred) 100%);
+  color:#fff;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.ath-bridge:after{
+  content:"";position:absolute;right:-90px;bottom:-130px;width:360px;height:360px;
+  border-radius:50%;border:2px solid rgba(255,255,255,.1);pointer-events:none;
+}
+.ath-bridge h3{font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.025em;margin:10px 0 10px}
+.ath-bridge p{max-width:540px;margin:0;color:rgba(255,255,255,.88);font-size:15px;line-height:1.75}
+
+.ath-contact{
+  padding:52px 32px;border-radius:24px;text-align:center;
+  background:var(--tr-soft);border:1px solid var(--tr-line);
+}
+.ath-contact h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,4.5vw,44px);color:var(--tr-ink);margin:10px 0 12px;letter-spacing:-.03em}
+.ath-contact p{max-width:520px;margin:0 auto 28px;color:var(--tr-muted);font-size:15px}
+
+/* ======================== MODALS (Refined Light Theme) ======================== */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(38,11,20,.68);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.modal-backdrop.open{display:flex;animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  position:relative;max-width:660px;width:100%;max-height:92vh;overflow-y:auto;
+  border-radius:22px;background:#fff;color:var(--tr-ink);
+  border:1px solid var(--tr-line);box-shadow:0 32px 80px rgba(38,11,20,.32);
+}
+.modal-close{
+  position:absolute;top:14px;right:14px;z-index:5;
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;border:1px solid var(--tr-line-strong);
+  color:var(--tr-ink);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.2s;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+.modal-close:hover{background:var(--tr-pinkred);border-color:var(--tr-pinkred);color:#fff}
+.modal-media{height:260px;position:relative;overflow:hidden;background:var(--tr-pinkred);display:grid;place-items:center}
+.modal-media img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-content{padding:26px 28px 28px}
+.modal-content h3{font-family:"Space Grotesk",sans-serif;font-size:28px;color:var(--tr-ink);line-height:1.15;margin:6px 0 10px}
+.modal-content p{color:var(--tr-muted);font-size:14.5px;line-height:1.75;margin:0 0 22px}
+.modal-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.mm-box{padding:12px 14px;border-radius:12px;background:var(--tr-soft);border:1px solid var(--tr-line)}
+.mm-box small{display:block;font:700 10px "JetBrains Mono",monospace;color:var(--tr-muted);letter-spacing:.09em;text-transform:uppercase}
+.mm-box strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;color:var(--tr-pinkred);margin-top:2px}
+.modal-nav{display:flex;justify-content:space-between;gap:12px}
+
+.lightbox-inner{position:relative;max-width:940px;max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox-inner img{max-width:90vw;max-height:78vh;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.45);object-fit:contain;background:#fff}
+.lightbox-cap{text-align:center;color:#fff;font:600 12.5px "JetBrains Mono",monospace}
+.lb-arrow{
+  position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  background:#fff;border:1px solid var(--tr-line-strong);color:var(--tr-ink);
+  font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.2s;
+}
+.lb-arrow:hover{background:var(--tr-pinkred);border-color:var(--tr-pinkred);color:#fff}
+.lb-prev{left:20px}.lb-next{right:20px}
+
+/* Shared Footer, Toast, Top Button, Reveal */
 .toast{
   position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
   padding:10px 20px;border-radius:999px;background:#0f172a;border:1px solid #10b981;
-  color:#6ee7b7;font:600 12px "JetBrains Mono",monospace;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+  color:#6ee7b7;font:600 12px "JetBrains Mono",monospace;opacity:0;pointer-events:none;transition:.25s;z-index:130;
 }
+body[data-mode="athletics"] .toast{background:var(--tr-pinkred-dark);border-color:var(--tr-pinkred);color:#fff}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{padding:32px 0 42px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:500 11px "JetBrains Mono",monospace;color:#64748b}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+body[data-mode="athletics"] footer{border-top-color:var(--tr-line);color:var(--tr-muted);background:#fff}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
 .reveal.visible{opacity:1;transform:none}
 #topBtn{
   position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:12px;
   border:1px solid rgba(56,189,248,.4);background:rgba(15,23,42,.92);color:#fff;
-  cursor:pointer;opacity:0;pointer-events:none;transition:.25s;font-size:17px;z-index:30;
+  cursor:pointer;opacity:0;pointer-events:none;transition:.25s;font-size:17px;z-index:40;
+}
+body[data-mode="athletics"] #topBtn{
+  background:var(--tr-pinkred);border-color:var(--tr-pinkred);color:#fff;
+  box-shadow:0 8px 22px rgba(181,31,71,.28);
 }
 #topBtn.show{opacity:1;pointer-events:auto}
 #topBtn:hover{background:var(--grad-btn);border-color:transparent}
-@media(max-width:980px){
-  .hero{grid-template-columns:1fr;padding-top:52px;text-align:left}
-  .avatar-stage{min-height:330px;order:-1}
-  .proj-grid,.skills-grid,.prof-grid{grid-template-columns:repeat(2,1fr)}
-  .analytics-grid,.split{grid-template-columns:1fr}
+body[data-mode="athletics"] #topBtn:hover{background:var(--tr-pinkred-dark)}
+
+/* Responsive */
+@media(max-width:1040px){
+  .nav-links{gap:16px}
+  .disc-grid,.career-grid{grid-template-columns:repeat(2,1fr)}
+  .career-cell{border-bottom:1px solid rgba(255,255,255,.16)}
+  .career-cell:nth-child(2){border-right:0}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:320px 210px}
+  .gal-item.featured{grid-row:auto;grid-column:1 / span 2}
 }
-@media(max-width:680px){
+@media(max-width:980px){
+  .hero,.ath-hero{grid-template-columns:1fr;padding-top:44px}
+  .avatar-stage{min-height:330px;order:-1}
+  .portrait-stage{order:-1}
+  .proj-grid,.skills-grid,.prof-grid,.pb-grid,.honors-grid{grid-template-columns:repeat(2,1fr)}
+  .analytics-grid,.split{grid-template-columns:1fr}
   .nav-links,.nav-cta{display:none}
   .menu-btn{display:grid;place-items:center}
-  .proj-grid,.skills-grid,.prof-grid{grid-template-columns:1fr}
+  .ath-ev{grid-template-columns:1fr;gap:8px}
+  .ath-ev-tag{justify-self:start}
+}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 28px)}
+  .brand-text{display:none}
+  .mode-btn{padding:7px 12px;font-size:11.5px}
+  .proj-grid,.skills-grid,.prof-grid,.pb-grid,.honors-grid,.disc-grid,.career-grid{grid-template-columns:1fr}
+  .career-cell{border-right:0}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:340px repeat(2,210px)}
+  .gal-item.featured{grid-column:auto}
   .kpi-strip{grid-template-columns:repeat(2,1fr)}
-  .float-chip{font-size:9.5px;padding:7px 10px}
-  .fc1{right:0}.fc2{left:0}.fc3{right:0}.fc4{left:0}
-  .contact-box{padding:40px 20px}
+  .contact-box,.ath-contact,.ath-bridge,.sim-card,.drone-card{padding:26px 18px}
+  .s-label{width:94px;padding:0 8px}
+  .s-label b{font-size:11px}
+  .drone-hud-info{position:static;margin-top:12px;border-radius:12px}
+  .modal-meta{grid-template-columns:1fr}
+  .lb-arrow{top:auto;bottom:20px;transform:none}
   footer{flex-direction:column;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
   .prof-fill{width:var(--w)}
+  .disc-bar i{width:var(--dw)}
 }
 </style>
 </head>
-<body>
+<body data-mode="academics">
 <div class="bg-aurora"></div>
 <div class="bg-grid"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#home"><span class="brand-badge">RN</span><span>Rohan <span class="grad-text">Naik</span></span></a>
-    <nav class="nav-links" aria-label="Primary">
+    <a class="brand" href="#home" id="brandLink">
+      <span class="brand-badge">RN</span>
+      <span class="brand-text">Rohan <span class="grad-text brand-last">Naik</span></span>
+    </a>
+
+    <!-- DUAL-MODE SWITCHER -->
+    <div class="mode-switch" role="tablist" aria-label="Portfolio mode">
+      <span class="mode-thumb" aria-hidden="true"></span>
+      <button class="mode-btn active" id="modeAcademicsBtn" role="tab" aria-selected="true" data-mode="academics">Academics</button>
+      <button class="mode-btn" id="modeAthleticsBtn" role="tab" aria-selected="false" data-mode="athletics">Athletics</button>
+    </div>
+
+    <nav class="nav-links" id="navAcademics" aria-label="Academics navigation">
       <a href="#work">Projects</a>
       <a href="#analytics">Analytics</a>
       <a href="#skills">Skills</a>
       <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
     </nav>
+
+    <nav class="nav-links" id="navAthletics" aria-label="Athletics navigation" hidden>
+      <a href="#ath-drone">Track View</a>
+      <a href="#ath-records">Records</a>
+      <a href="#ath-medals">Honors</a>
+      <a href="#ath-gallery">Gallery</a>
+      <a href="#ath-timeline">Timeline</a>
+    </nav>
+
     <a class="nav-cta" href="mailto:stds9308@gmail.com">Let's Connect ↗</a>
     <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
   </div>
+
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#work">Projects</a>
-    <a href="#analytics">Analytics</a>
-    <a href="#skills">Skills</a>
-    <a href="#journey">Journey</a>
-    <a href="#contact">Contact</a>
+    <div id="mobLinksAcademics">
+      <a href="#work" style="display:block">Projects</a>
+      <a href="#analytics" style="display:block">Analytics</a>
+      <a href="#skills" style="display:block">Skills</a>
+      <a href="#journey" style="display:block">Journey</a>
+      <a href="#contact" style="display:block">Contact</a>
+    </div>
+    <div id="mobLinksAthletics" hidden>
+      <a href="#ath-drone" style="display:block">Aerial Track View</a>
+      <a href="#ath-records" style="display:block">Records &amp; Splits</a>
+      <a href="#ath-medals" style="display:block">Honors &amp; Medals</a>
+      <a href="#ath-gallery" style="display:block">Gallery</a>
+      <a href="#ath-timeline" style="display:block">Timeline (2014–2026)</a>
+      <a href="#ath-contact" style="display:block">Connect</a>
+    </div>
   </div>
 </header>
 
-<main id="home" class="wrap">
-  <!-- HERO -->
-  <section class="hero">
-    <div>
-      <div class="pill"><span class="dot"></span>OPEN TO COLLABS · INTERNSHIPS · AI PROJECTS</div>
-      <h1>Turning raw data into <span class="grad-text">intelligent</span> systems.</h1>
-      <div class="role-line"><span id="typedRole">Data Science &amp; AI Student</span><span class="cursor"></span></div>
-      <p class="intro">
-        I'm <strong>Rohan Naik</strong> — a B.Sc. Data Science &amp; AI student at B.K. Birla College (Autonomous), Kalyan (University of Mumbai). I build practical machine learning apps, reliable Agentic AI workflows, geospatial intelligence platforms, and automated analytics pipelines.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="#work">Explore Projects ↘</a>
-        <a class="btn" href="#analytics">Live GitHub Analytics</a>
-        <a class="btn" href="https://github.com/stds9308Rohan" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn" href="https://www.linkedin.com/in/rohan-naik-87a4b33b0/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-      </div>
-      <div class="kpi-strip">
-        <div class="kpi" style="--c:#06b6d4"><strong>9.3</strong><span>CGPA / 10</span></div>
-        <div class="kpi" style="--c:#f59e0b"><strong>#03</strong><span>Sem II Rank</span></div>
-        <div class="kpi" style="--c:#8b5cf6"><strong id="kpiContribs">169</strong><span>Yearly Contribs</span></div>
-        <div class="kpi" style="--c:#ec4899"><strong id="kpiRepos">9</strong><span>Public Repos</span></div>
-      </div>
-    </div>
-    <div class="avatar-stage">
-      <div class="ring">
-        <div class="ring-inner">
-          <img id="avatarImg" src="https://avatars.githubusercontent.com/u/228223977?v=4" alt="Rohan Naik GitHub avatar" />
+<!-- ====================================================================== -->
+<!--                          ACADEMICS & TECH VIEW                         -->
+<!-- ====================================================================== -->
+<div class="view-pane active" id="academicsView">
+  <main id="home" class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill"><span class="dot"></span>OPEN TO COLLABS · INTERNSHIPS · AI PROJECTS</div>
+        <h1>Turning raw data into <span class="grad-text">intelligent</span> systems.</h1>
+        <div class="role-line"><span id="typedRole">Data Science &amp; AI Student</span><span class="cursor"></span></div>
+        <p class="intro">
+          I'm <strong>Rohan Naik</strong> — a B.Sc. Data Science &amp; AI student at B.K. Birla College (Autonomous), Kalyan (University of Mumbai). I build practical machine learning apps, reliable Agentic AI workflows, geospatial intelligence platforms, and automated analytics pipelines.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore Projects ↘</a>
+          <button class="btn passion-btn" type="button" data-switch="athletics">Athletics Passion →</button>
+          <a class="btn" href="https://github.com/stds9308Rohan" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/rohan-naik-87a4b33b0/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi" style="--c:#06b6d4"><strong>9.3</strong><span>CGPA / 10</span></div>
+          <div class="kpi" style="--c:#f59e0b"><strong>#03</strong><span>Sem II Rank</span></div>
+          <div class="kpi" style="--c:#8b5cf6"><strong id="kpiContribs">169</strong><span>Yearly Contribs</span></div>
+          <div class="kpi" style="--c:#ec4899"><strong id="kpiRepos">9</strong><span>Public Repos</span></div>
         </div>
       </div>
-      <span class="float-chip fc1">⚡ AGENTIC AI · MCP</span>
-      <span class="float-chip fc2">📊 DATA &amp; ML</span>
-      <span class="float-chip fc3">🌍 GEOSPATIAL</span>
-      <span class="float-chip fc4">🐳 MLOPS · CI/CD</span>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="section reveal" id="work">
-    <div class="sec-head">
-      <div>
-        <div class="mono">01 / Selected Work</div>
-        <h2>Projects built to solve<br><span class="grad-text">real-world problems.</span></h2>
-      </div>
-      <p class="sec-sub">Live-synced from GitHub with star counts, languages, and updated timestamps. Filter by domain to explore each build.</p>
-    </div>
-
-    <div class="filters" role="tablist" aria-label="Filter projects">
-      <button class="filter-btn active" data-filter="all">All Projects</button>
-      <button class="filter-btn" data-filter="ai">AI &amp; Agents</button>
-      <button class="filter-btn" data-filter="ml">Data Science &amp; ML</button>
-      <button class="filter-btn" data-filter="geo">Full-Stack &amp; Geo</button>
-      <button class="filter-btn" data-filter="dsa">DSA &amp; Learning</button>
-    </div>
-
-    <div class="proj-grid" id="projGrid"></div>
-    <p style="text-align:center;margin-top:26px">
-      <a class="btn" href="https://github.com/stds9308Rohan?tab=repositories" target="_blank" rel="noreferrer">View All Repositories on GitHub ↗</a>
-    </p>
-  </section>
-
-  <!-- ANALYTICS -->
-  <section class="section reveal" id="analytics">
-    <div class="sec-head">
-      <div>
-        <div class="mono">02 / Live Telemetry</div>
-        <h2>Engineering <span class="grad-text">analytics &amp; impact.</span></h2>
-      </div>
-      <p class="sec-sub" id="syncStatus">Interactive visualization of GitHub language share (by bytes), contribution momentum, and engineering focus areas.</p>
-    </div>
-
-    <div class="analytics-grid">
-      <div class="card">
-        <h3>Language Distribution</h3>
-        <p class="sub">Hover any slice to inspect exact code volume across original repositories.</p>
-        <div class="donut-wrap">
-          <div class="donut-box">
-            <svg viewBox="0 0 220 220" id="donutSvg" aria-label="Language distribution donut chart"></svg>
-            <div class="donut-center">
-              <div><strong id="donutVal">6</strong><small id="donutLbl">Languages</small></div>
-            </div>
+      <div class="avatar-stage">
+        <div class="ring">
+          <div class="ring-inner">
+            <img id="avatarImg" src="https://avatars.githubusercontent.com/u/228223977?v=4" alt="Rohan Naik GitHub avatar" />
           </div>
-          <div class="legend" id="donutLegend"></div>
+        </div>
+        <span class="float-chip fc1">⚡ AGENTIC AI · MCP</span>
+        <span class="float-chip fc2">📊 DATA &amp; ML</span>
+        <span class="float-chip fc3">🌍 GEOSPATIAL</span>
+        <span class="float-chip fc4">🐳 MLOPS · CI/CD</span>
+      </div>
+    </section>
+
+    <section class="section reveal" id="work">
+      <div class="sec-head">
+        <div>
+          <div class="mono">01 / Selected Work</div>
+          <h2>Projects built to solve<br><span class="grad-text">real-world problems.</span></h2>
+        </div>
+        <p class="sec-sub">Live-synced from GitHub with star counts, languages, and updated timestamps. Filter by domain to explore each build.</p>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; Agents</button>
+        <button class="filter-btn" data-filter="ml">Data Science &amp; ML</button>
+        <button class="filter-btn" data-filter="geo">Full-Stack &amp; Geo</button>
+        <button class="filter-btn" data-filter="dsa">DSA &amp; Learning</button>
+      </div>
+      <div class="proj-grid" id="projGrid"></div>
+      <p style="text-align:center;margin-top:26px">
+        <a class="btn" href="https://github.com/stds9308Rohan?tab=repositories" target="_blank" rel="noreferrer">View All Repositories on GitHub ↗</a>
+      </p>
+    </section>
+
+    <section class="section reveal" id="analytics">
+      <div class="sec-head">
+        <div>
+          <div class="mono">02 / Live Telemetry</div>
+          <h2>Engineering <span class="grad-text">analytics &amp; impact.</span></h2>
+        </div>
+        <p class="sec-sub" id="syncStatus">Interactive visualization of GitHub language share (by bytes), contribution momentum, and engineering focus areas.</p>
+      </div>
+      <div class="analytics-grid">
+        <div class="card">
+          <h3>Language Distribution</h3>
+          <p class="sub">Hover any slice to inspect exact code volume across original repositories.</p>
+          <div class="donut-wrap">
+            <div class="donut-box">
+              <svg viewBox="0 0 220 220" id="donutSvg" aria-label="Language distribution donut chart"></svg>
+              <div class="donut-center">
+                <div><strong id="donutVal">6</strong><small id="donutLbl">Languages</small></div>
+              </div>
+            </div>
+            <div class="legend" id="donutLegend"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Monthly Contribution Momentum</h3>
+          <p class="sub">Commit &amp; activity trend across the past year · hover bars to inspect.</p>
+          <svg viewBox="0 0 540 240" class="chart-svg" id="barChartSvg" aria-label="Monthly contributions bar chart"></svg>
+          <div class="chart-tip"><span id="barTip">Hover a month to inspect activity</span><span style="color:#34d399">169 Total · 10d Best Streak</span></div>
+        </div>
+      </div>
+      <div class="prof-grid">
+        <div class="prof" style="--w:92%"><div class="prof-head"><span>Python &amp; Data Analysis</span><span style="color:#38bdf8">92%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#06b6d4,#38bdf8)"></div></div></div>
+        <div class="prof" style="--w:84%"><div class="prof-head"><span>Machine Learning &amp; EDA</span><span style="color:#fb923c">84%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#f59e0b,#fb923c)"></div></div></div>
+        <div class="prof" style="--w:78%"><div class="prof-head"><span>Agentic AI &amp; MCP</span><span style="color:#c084fc">78%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#8b5cf6,#ec4899)"></div></div></div>
+        <div class="prof" style="--w:82%"><div class="prof-head"><span>FastAPI, SQL &amp; APIs</span><span style="color:#34d399">82%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#10b981,#34d399)"></div></div></div>
+        <div class="prof" style="--w:76%"><div class="prof-head"><span>Full-Stack &amp; Geospatial UI</span><span style="color:#facc15">76%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#eab308,#f97316)"></div></div></div>
+        <div class="prof" style="--w:72%"><div class="prof-head"><span>Docker, Git &amp; CI/CD</span><span style="color:#f472b6">72%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#ec4899,#8b5cf6)"></div></div></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="skills">
+      <div class="sec-head">
+        <div>
+          <div class="mono">03 / Tech Arsenal</div>
+          <h2>Tools &amp; stack across the <span class="grad-text">full data lifecycle.</span></h2>
+        </div>
+        <p class="sec-sub">From exploratory notebooks and SQL warehouses to agent harnesses, REST APIs, and automated GitHub Actions deployment.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card" style="--sc:#06b6d4"><h3>⌘ Languages</h3><div class="skill-pills"><span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>C++</span><span>HTML/CSS</span></div></div>
+        <div class="skill-card" style="--sc:#f59e0b"><h3>◈ Data Science &amp; ML</h3><div class="skill-pills"><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>TensorFlow</span><span>OpenCV</span><span>YOLO</span><span>Statistics</span></div></div>
+        <div class="skill-card" style="--sc:#8b5cf6"><h3>🤖 Agentic AI</h3><div class="skill-pills"><span>Microsoft Agent Framework</span><span>MCP</span><span>Tool Calling</span><span>Context Engineering</span><span>Evaluation</span></div></div>
+        <div class="skill-card" style="--sc:#10b981"><h3>▤ Backend &amp; Data</h3><div class="skill-pills"><span>FastAPI</span><span>REST APIs</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Node.js</span></div></div>
+        <div class="skill-card" style="--sc:#ec4899"><h3>▧ Viz &amp; Frontend</h3><div class="skill-pills"><span>Power BI</span><span>Matplotlib</span><span>Seaborn</span><span>Next.js</span><span>React</span><span>Leaflet</span><span>Tkinter</span></div></div>
+        <div class="skill-card" style="--sc:#3b82f6"><h3>⚙ DevOps &amp; MLOps</h3><div class="skill-pills"><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>Linux</span><span>GitHub Pages</span><span>Jupyter</span><span>VS Code</span></div></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="journey">
+      <div class="sec-head">
+        <div>
+          <div class="mono">04 / About &amp; Milestones</div>
+          <h2>Curious by nature.<br><span class="grad-text">Disciplined by practice.</span></h2>
+        </div>
+      </div>
+      <div class="split">
+        <div class="about-card">
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:21px;margin:0 0 12px">The person behind the builds</h3>
+          <p>I enjoy taking ideas end-to-end — cleaning raw data, training explainable models, wiring fast APIs, and shipping clean interfaces people can actually interact with.</p>
+          <p>Beyond code, competitive sprinting since 2014 — with 33 total achievements, 7× District Winner titles, and 3× DSO Championships — has shaped my discipline and composure under pressure.</p>
+          <div class="highlight-badges">
+            <div class="hb" style="--hc:#38bdf8"><strong>9.3 / 10</strong><small>Current CGPA (SGPA 9.36)</small></div>
+            <div class="hb" style="--hc:#fbbf24"><strong>Rank 3</strong><small>Semester II Academic Rank</small></div>
+            <div class="hb" style="--hc:#f472b6"><strong>33 Total</strong><small>Athletic Achievements</small></div>
+            <div class="hb" style="--hc:#34d399"><strong>Since 2014</strong><small>Competitive Sprinter</small></div>
+          </div>
+          <div style="margin-top:20px">
+            <button class="btn passion-btn" type="button" data-switch="athletics" style="width:100%;justify-content:center">View Athletics &amp; Track Showcase →</button>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="event" style="--ec:#38bdf8"><small>ACADEMICS</small><h3>B.Sc. in Data Science &amp; AI</h3><p>B.K. Birla College (Autonomous), Kalyan · University of Mumbai. Core focus on Statistics, Python, SQL, DAA, and Machine Learning.</p></div>
+          <div class="event" style="--ec:#8b5cf6"><small>2026 · WORKSHOP</small><h3>IIT Bombay — Agentic AI &amp; AI Summit</h3><p>Explored reliable agent runtimes, MCP integrations, context engineering, orchestration, evaluation, and observability.</p></div>
+          <div class="event" style="--ec:#ec4899"><small>2026 · HACKATHON</small><h3>Hackverse — National-Level 12h Hackathon</h3><p>Collaborated under time pressure to ideate, build, and pitch technical solutions.</p></div>
+          <div class="event" style="--ec:#f59e0b"><small>INNOVATION · SIH</small><h3>VIRANIKOSH — Team Vanguard</h3><p>AI-powered cultural heritage preservation concept selected for Smart India Hackathon Round 1.</p></div>
+          <div class="event" style="--ec:#10b981"><small>2014–2026 · ATHLETICS</small><h3>33 Achievements · 7× District Winner · 3× DSO Champion</h3><p>Competitive sprinter and relay specialist with Zonal Records and a 10.97s First-Leg split.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="contact-box">
+        <div class="mono">05 / Open Channel</div>
+        <h2>Let's build something <span class="grad-text">remarkable.</span></h2>
+        <p>Available for AI / Data Science collaborations, open-source contributions, hackathons, and internship opportunities.</p>
+        <div class="contact-row">
+          <a class="btn primary" href="mailto:stds9308@gmail.com">✉ stds9308@gmail.com</a>
+          <button class="btn copy-email-btn" type="button">Copy Email</button>
+          <a class="btn" href="https://www.linkedin.com/in/rohan-naik-87a4b33b0/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/stds9308Rohan" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn" href="https://instagram.com/ronaldo_1878_/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ====================================================================== -->
+<!--              ATHLETICS MODE — WHITE & PINK-RED TRACK                   -->
+<!-- ====================================================================== -->
+<div class="view-pane" id="athleticsView">
+  <!-- HERO -->
+  <section class="ath-hero-wrap" id="ath-home">
+    <div class="wrap ath-hero">
+      <div>
+        <div class="ath-status-pill"><span class="ath-status-dot"></span>Competitive Athletics · 2014–2026</div>
+        <h1>Rohan Naik.<br><span class="accent">Track &amp; Field.</span></h1>
+        <p class="ath-lead">
+          Competitive sprinter with <strong>12+ years of athletics experience</strong> across district, DSO, and zonal state-level championships — totaling <strong>33 achievements till date</strong>, <strong>7× District Winner</strong> titles, <strong>3× DSO Championships</strong>, and <strong>Zonal Records</strong>.
+        </p>
+        <div class="ath-spec-row">
+          <span class="ath-spec-chip">100m Sprint</span>
+          <span class="ath-spec-chip">60m Sprint</span>
+          <span class="ath-spec-chip">4×100m Relay</span>
+          <span class="ath-spec-chip">Long Jump</span>
+        </div>
+        <div class="ath-hero-actions">
+          <a class="ath-btn primary" href="#ath-medals">Explore Achievements ↘</a>
+          <a class="ath-btn outline" href="#ath-drone">Aerial Track View</a>
+          <button class="ath-btn outline" type="button" data-switch="academics">← Academics</button>
         </div>
       </div>
 
-      <div class="card">
-        <h3>Monthly Contribution Momentum</h3>
-        <p class="sub">Commit &amp; activity trend across the past year · hover bars to inspect.</p>
-        <svg viewBox="0 0 540 240" class="chart-svg" id="barChartSvg" aria-label="Monthly contributions bar chart"></svg>
-        <div class="chart-tip"><span id="barTip">Hover a month to inspect activity</span><span style="color:#34d399">169 Total · 10d Best Streak</span></div>
-      </div>
-    </div>
-
-    <div class="prof-grid">
-      <div class="prof" style="--w:92%"><div class="prof-head"><span>Python &amp; Data Analysis</span><span style="color:#38bdf8">92%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#06b6d4,#38bdf8)"></div></div></div>
-      <div class="prof" style="--w:84%"><div class="prof-head"><span>Machine Learning &amp; EDA</span><span style="color:#fb923c">84%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#f59e0b,#fb923c)"></div></div></div>
-      <div class="prof" style="--w:78%"><div class="prof-head"><span>Agentic AI &amp; MCP</span><span style="color:#c084fc">78%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#8b5cf6,#ec4899)"></div></div></div>
-      <div class="prof" style="--w:82%"><div class="prof-head"><span>FastAPI, SQL &amp; APIs</span><span style="color:#34d399">82%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#10b981,#34d399)"></div></div></div>
-      <div class="prof" style="--w:76%"><div class="prof-head"><span>Full-Stack &amp; Geospatial UI</span><span style="color:#facc15">76%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#eab308,#f97316)"></div></div></div>
-      <div class="prof" style="--w:72%"><div class="prof-head"><span>Docker, Git &amp; CI/CD</span><span style="color:#f472b6">72%</span></div><div class="prof-track"><div class="prof-fill" style="background:linear-gradient(90deg,#ec4899,#8b5cf6)"></div></div></div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="section reveal" id="skills">
-    <div class="sec-head">
-      <div>
-        <div class="mono">03 / Tech Arsenal</div>
-        <h2>Tools &amp; stack across the <span class="grad-text">full data lifecycle.</span></h2>
-      </div>
-      <p class="sec-sub">From exploratory notebooks and SQL warehouses to agent harnesses, REST APIs, and automated GitHub Actions deployment.</p>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card" style="--sc:#06b6d4"><h3>⌘ Languages</h3><div class="skill-pills"><span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>C++</span><span>HTML/CSS</span></div></div>
-      <div class="skill-card" style="--sc:#f59e0b"><h3>◈ Data Science &amp; ML</h3><div class="skill-pills"><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>TensorFlow</span><span>OpenCV</span><span>YOLO</span><span>Statistics</span></div></div>
-      <div class="skill-card" style="--sc:#8b5cf6"><h3>🤖 Agentic AI</h3><div class="skill-pills"><span>Microsoft Agent Framework</span><span>MCP</span><span>Tool Calling</span><span>Context Engineering</span><span>Evaluation</span></div></div>
-      <div class="skill-card" style="--sc:#10b981"><h3>▤ Backend &amp; Data</h3><div class="skill-pills"><span>FastAPI</span><span>REST APIs</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Node.js</span></div></div>
-      <div class="skill-card" style="--sc:#ec4899"><h3>▧ Viz &amp; Frontend</h3><div class="skill-pills"><span>Power BI</span><span>Matplotlib</span><span>Seaborn</span><span>Next.js</span><span>React</span><span>Leaflet</span><span>Tkinter</span></div></div>
-      <div class="skill-card" style="--sc:#3b82f6"><h3>⚙ DevOps &amp; MLOps</h3><div class="skill-pills"><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>Linux</span><span>GitHub Pages</span><span>Jupyter</span><span>VS Code</span></div></div>
-    </div>
-  </section>
-
-  <!-- ABOUT & JOURNEY -->
-  <section class="section reveal" id="journey">
-    <div class="sec-head">
-      <div>
-        <div class="mono">04 / About &amp; Milestones</div>
-        <h2>Curious by nature.<br><span class="grad-text">Disciplined by practice.</span></h2>
-      </div>
-    </div>
-    <div class="split">
-      <div class="about-card">
-        <h3 style="font-family:'Space Grotesk',sans-serif;font-size:21px;margin:0 0 12px">The person behind the builds</h3>
-        <p>I enjoy taking ideas end-to-end — cleaning raw data, training explainable models, wiring fast APIs, and shipping clean interfaces people can actually interact with.</p>
-        <p>Beyond code, competitive sprinting since 2014 has trained my mindset around consistency, measurable progress, and executing under pressure — whether on the track or in a 12-hour hackathon.</p>
-        <div class="highlight-badges">
-          <div class="hb" style="--hc:#38bdf8"><strong>9.3 / 10</strong><small>Current CGPA (SGPA 9.36)</small></div>
-          <div class="hb" style="--hc:#fbbf24"><strong>Rank 3</strong><small>Semester II Academic Rank</small></div>
-          <div class="hb" style="--hc:#f472b6"><strong>3×</strong><small>Hackathon Participant</small></div>
-          <div class="hb" style="--hc:#34d399"><strong>Since 2014</strong><small>Competitive Sprinter</small></div>
+      <div class="portrait-stage">
+        <div class="portrait-card" id="heroPoster" role="button" tabindex="0" aria-label="View Rohan Naik running poster fullscreen">
+          <div class="portrait-img-box">
+            <img src="assets/rohan-athletics-hero.jpg" alt="Rohan Naik running portrait" />
+          </div>
+          <div class="portrait-caption">
+            <div>
+              <strong>Rohan Naik</strong>
+              <small>Competitive Sprinter · Since 2014</small>
+            </div>
+            <span class="portrait-zoom-badge">View Full</span>
+          </div>
         </div>
       </div>
-      <div class="timeline">
-        <div class="event" style="--ec:#38bdf8"><small>ACADEMICS</small><h3>B.Sc. in Data Science &amp; AI</h3><p>B.K. Birla College (Autonomous), Kalyan · University of Mumbai. Core focus on Statistics, Python, SQL, DAA, and Machine Learning.</p></div>
-        <div class="event" style="--ec:#8b5cf6"><small>2026 · WORKSHOP</small><h3>IIT Bombay — Agentic AI &amp; AI Summit</h3><p>Explored reliable agent runtimes, MCP integrations, context engineering, orchestration, evaluation, and observability.</p></div>
-        <div class="event" style="--ec:#ec4899"><small>2026 · HACKATHON</small><h3>Hackverse — National-Level 12h Hackathon</h3><p>Collaborated under time pressure to ideate, build, and pitch technical solutions.</p></div>
-        <div class="event" style="--ec:#f59e0b"><small>INNOVATION · SIH</small><h3>VIRANIKOSH — Team Vanguard</h3><p>AI-powered cultural heritage preservation concept selected for Smart India Hackathon Round 1.</p></div>
-        <div class="event" style="--ec:#10b981"><small>2023 · ATHLETICS</small><h3>DSO U19 — 4×100m Relay (2nd Place)</h3><p>Track and field sprinter competing since 2014 — discipline compounds everywhere.</p></div>
+    </div>
+  </section>
+
+  <!-- PINK-RED TRACK CAREER STRIP -->
+  <section class="career-strip" aria-label="Career achievements summary">
+    <div class="wrap career-grid">
+      <div class="career-cell">
+        <strong data-count="33" data-dec="0" data-suf="">33</strong>
+        <span>Total Achievements</span>
+        <small>Recorded till date (2014–2026)</small>
+      </div>
+      <div class="career-cell">
+        <strong data-count="7" data-dec="0" data-suf="×">7×</strong>
+        <span>District Winner</span>
+        <small>Consistent podium finishes</small>
+      </div>
+      <div class="career-cell">
+        <strong data-count="3" data-dec="0" data-suf="×">3×</strong>
+        <span>DSO Champion</span>
+        <small>District Sports Office honors</small>
+      </div>
+      <div class="career-cell">
+        <strong>Zonal</strong>
+        <span>Zonal Records</span>
+        <small>10.97s First-Leg Relay Split</small>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="section reveal" id="contact">
-    <div class="contact-box">
-      <div class="mono">05 / Open Channel</div>
-      <h2>Let's build something <span class="grad-text">remarkable.</span></h2>
-      <p>Available for AI / Data Science collaborations, open-source contributions, hackathons, and internship opportunities.</p>
-      <div class="contact-row">
-        <a class="btn primary" href="mailto:stds9308@gmail.com">✉ stds9308@gmail.com</a>
-        <button class="btn" id="copyEmailBtn" type="button">Copy Email</button>
-        <a class="btn" href="https://www.linkedin.com/in/rohan-naik-87a4b33b0/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/stds9308Rohan" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn" href="https://instagram.com/ronaldo_1878_/" target="_blank" rel="noreferrer">Instagram ↗</a>
+  <!-- 01 / AERIAL DRONE VIEW TRACK ANIMATION -->
+  <section class="ath-sec tinted reveal" id="ath-drone">
+    <div class="wrap">
+      <div class="ath-sec-head">
+        <div>
+          <span class="ath-eyebrow">01 / Aerial Perspective</span>
+          <h2>Stadium <span class="accent">Drone View.</span></h2>
+        </div>
+        <p class="ath-sec-sub">An overhead architectural view of the synthetic track — switch between flat 90° aerial and 3D drone sweep, or select any event to trace Rohan's lane.</p>
+      </div>
+
+      <div class="drone-card">
+        <div class="drone-toolbar">
+          <div class="drone-label">
+            <span class="live-rec"><i></i>Aerial Cam</span>
+            <strong>400m Olympic Track Layout</strong>
+          </div>
+          <div class="drone-controls">
+            <div class="seg-mini" role="group" aria-label="Camera angle">
+              <button type="button" id="camFlatBtn" class="active">Overhead 90°</button>
+              <button type="button" id="camTiltBtn">Drone 3D Sweep</button>
+            </div>
+            <button type="button" class="icon-pill" id="dronePlayBtn">Pause</button>
+          </div>
+        </div>
+
+        <div class="drone-viewport">
+          <div class="drone-stage aerial-drift" id="droneStage">
+            <svg viewBox="0 0 1120 620" class="drone-svg" id="droneSvg" role="img" aria-label="Animated aerial drone view of a pink-red Olympic running track">
+              <defs>
+                <!-- Subtle synthetic track surface gradient -->
+                <linearGradient id="trackSurface" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#C62A54"/>
+                  <stop offset="50%" stop-color="#B51F47"/>
+                  <stop offset="100%" stop-color="#9A163A"/>
+                </linearGradient>
+                <!-- Clean architectural infield lawn -->
+                <linearGradient id="infieldGrass" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F2F6F3"/>
+                  <stop offset="100%" stop-color="#E6EEE8"/>
+                </linearGradient>
+                <pattern id="grassStripes" width="44" height="44" patternUnits="userSpaceOnUse">
+                  <rect width="22" height="44" fill="#000" opacity=".022"/>
+                </pattern>
+                <linearGradient id="sandPit" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#F2E4CE"/>
+                  <stop offset="100%" stop-color="#E5D1B3"/>
+                </linearGradient>
+                <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5B1126" flood-opacity=".14"/>
+                </filter>
+                <filter id="markerGlow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#4A0A1D" flood-opacity=".45"/>
+                </filter>
+
+                <!-- Motion paths (400m oval + straightaways) -->
+                <path id="pathRelay" d="M 320,163 L 800,163 A 147,147 0 0,1 800,457 L 320,457 A 147,147 0 0,1 320,163 Z" fill="none"/>
+                <path id="path100" d="M 320,489 L 800,489" fill="none"/>
+                <path id="path60" d="M 512,519 L 800,519" fill="none"/>
+                <path id="pathSplit" d="M 320,131 L 800,131 A 179,179 0 0,1 800,489" fill="none"/>
+                <path id="pathLongJump" d="M 368,370 L 664,370" fill="none"/>
+              </defs>
+
+              <!-- Soft architectural stadium apron & concentric seating rings -->
+              <rect width="1120" height="620" fill="#F6F1F2"/>
+              <rect x="26" y="22" width="1068" height="576" rx="288" fill="#EFE7E9" stroke="#E5D9DC" stroke-width="1.5"/>
+              <rect x="52" y="42" width="1016" height="536" rx="268" fill="#F7F3F4" stroke="#E8DCE0" stroke-width="1.5"/>
+              <rect x="78" y="60" width="964" height="500" rx="250" fill="#FFFFFF" stroke="#E3D2D8" stroke-width="2" filter="url(#softShadow)"/>
+
+              <!-- Subtle seating aisle lines -->
+              <g stroke="#E6DADF" stroke-width="1.2" opacity=".9">
+                <line x1="560" y1="22" x2="560" y2="60"/>
+                <line x1="560" y1="560" x2="560" y2="598"/>
+                <line x1="390" y1="22" x2="390" y2="60"/>
+                <line x1="730" y1="22" x2="730" y2="60"/>
+                <line x1="390" y1="560" x2="390" y2="598"/>
+                <line x1="730" y1="560" x2="730" y2="598"/>
+              </g>
+
+              <!-- Pink-Red Mondo Olympic Track Outer Surface (8 lanes) -->
+              <rect x="108" y="84" width="904" height="452" rx="226" fill="url(#trackSurface)"/>
+
+              <!-- Extended 100m straightaway chute on left -->
+              <rect x="220" y="428" width="110" height="108" fill="url(#trackSurface)"/>
+
+              <!-- White Chalk Lane Markings (concentric oval lanes) -->
+              <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity=".82">
+                <rect x="116" y="92" width="888" height="436" rx="218" stroke-width="2.2"/>
+                <rect x="131" y="107" width="858" height="406" rx="203" stroke-width="1.2"/>
+                <rect x="146" y="122" width="828" height="376" rx="188" stroke-width="1.2"/>
+                <rect x="161" y="137" width="798" height="346" rx="173" stroke-width="1.2"/>
+                <rect x="176" y="152" width="768" height="316" rx="158" stroke-width="1.2"/>
+                <rect x="191" y="167" width="738" height="286" rx="143" stroke-width="1.2"/>
+                <rect x="206" y="182" width="708" height="256" rx="128" stroke-width="2"/>
+              </g>
+
+              <!-- Infield Oval (Soft Serene Sage-White Turf) -->
+              <rect x="208" y="184" width="704" height="252" rx="126" fill="url(#infieldGrass)"/>
+              <rect x="208" y="184" width="704" height="252" rx="126" fill="url(#grassStripes)"/>
+
+              <!-- Clean architectural center field ring & lines -->
+              <g stroke="#B51F47" stroke-opacity=".14" stroke-width="1.5" fill="none">
+                <line x1="560" y1="196" x2="560" y2="424"/>
+                <circle cx="560" cy="310" r="46"/>
+                <circle cx="560" cy="310" r="3" fill="#B51F47" fill-opacity=".28"/>
+              </g>
+
+              <!-- Long Jump Runway + Sand Pit inside infield -->
+              <g id="ljGroup" class="lj-group">
+                <rect x="348" y="357" width="290" height="26" rx="3" fill="#B51F47" opacity=".92"/>
+                <line x1="354" y1="370" x2="632" y2="370" stroke="#fff" stroke-width="1" stroke-dasharray="6 6" opacity=".6"/>
+                <!-- Takeoff board -->
+                <rect x="628" y="358" width="6" height="24" fill="#FFFFFF"/>
+                <!-- Sand pit -->
+                <rect x="646" y="346" width="118" height="48" rx="6" fill="url(#sandPit)" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="696" cy="370" r="5" fill="#B51F47"/>
+                <circle cx="696" cy="370" r="8" fill="none" stroke="#B51F47" stroke-width="1.5" class="landing-pulse"/>
+                <text x="488" y="347" text-anchor="middle" fill="#630E26" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="1.2">LONG JUMP RUNWAY · BRONZE 4.90M</text>
+              </g>
+
+              <!-- Crisp infield typography -->
+              <text x="560" y="274" text-anchor="middle" fill="#630E26" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700" letter-spacing="5" opacity=".78">ROHAN NAIK</text>
+              <text x="560" y="294" text-anchor="middle" fill="#B51F47" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" letter-spacing="2.4" opacity=".82">33 ACHIEVEMENTS · 7× DISTRICT · 3× DSO</text>
+
+              <!-- Key distance marker lines on home straightaway -->
+              <g stroke="#FFFFFF" stroke-linecap="round">
+                <!-- Finish line (x=800) -->
+                <line x1="800" y1="428" x2="800" y2="530" stroke-width="4"/>
+                <!-- 100m Start (x=320) -->
+                <line x1="320" y1="428" x2="320" y2="530" stroke-width="2.6"/>
+                <!-- 60m Start (x=512) -->
+                <line x1="512" y1="428" x2="512" y2="530" stroke-width="1.8" stroke-dasharray="5 4" opacity=".9"/>
+              </g>
+              <!-- Relay Exchange Zone ticks -->
+              <g fill="#FFFFFF" opacity=".9">
+                <rect x="782" y="156" width="36" height="4" rx="2"/>
+                <rect x="302" y="156" width="36" height="4" rx="2"/>
+                <rect x="795" y="428" width="10" height="102" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="4 4"/>
+              </g>
+
+              <!-- Clean Labels around track -->
+              <g font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#630E26">
+                <text x="320" y="553" text-anchor="middle">100M START</text>
+                <text x="512" y="553" text-anchor="middle">60M MARK</text>
+                <text x="800" y="553" text-anchor="middle">FINISH</text>
+                <text x="560" y="76" text-anchor="middle" opacity=".75">4×100M RELAY CIRCUIT · TEAM RECORD 47.07S</text>
+              </g>
+
+              <!-- Animated Track Paths & Runners -->
+              <g id="grpRelay" class="lane-group">
+                <use href="#pathRelay" stroke="#FFE4EB" stroke-width="4" stroke-opacity=".35" stroke-dasharray="10 8"/>
+                <circle id="dotRelay" r="8" fill="#FFFFFF" stroke="#630E26" stroke-width="2.5" filter="url(#markerGlow)"/>
+                <circle id="ringRelay" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".7"/>
+              </g>
+
+              <g id="grp100" class="lane-group">
+                <use href="#path100" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity=".45"/>
+                <circle id="dot100" r="7.5" fill="#FFF7D6" stroke="#9C7228" stroke-width="2.5" filter="url(#markerGlow)"/>
+              </g>
+
+              <g id="grp60" class="lane-group">
+                <use href="#path60" stroke="#FFD6E0" stroke-width="3" stroke-opacity=".45"/>
+                <circle id="dot60" r="7" fill="#FFFFFF" stroke="#B51F47" stroke-width="2.5" filter="url(#markerGlow)"/>
+              </g>
+
+              <g id="grpSplit" class="lane-group">
+                <use href="#pathSplit" stroke="#F8E2B8" stroke-width="2.6" stroke-opacity=".38" stroke-dasharray="6 6"/>
+                <circle id="dotSplit" r="6.5" fill="#FDE68A" stroke="#7A5618" stroke-width="2" filter="url(#markerGlow)"/>
+              </g>
+
+              <g id="grpLJDot" class="lj-group">
+                <circle id="dotLJ" r="6" fill="#FFFFFF" stroke="#630E26" stroke-width="2.2" filter="url(#markerGlow)"/>
+              </g>
+
+              <!-- Subtle top-left compass N indicator -->
+              <g transform="translate(84,114)" opacity=".7">
+                <circle cx="0" cy="0" r="16" fill="#FFFFFF" stroke="#DFBEC8" stroke-width="1.2"/>
+                <path d="M0,-9 L3.5,3 L0,0.5 L-3.5,3 Z" fill="#B51F47"/>
+                <text x="0" y="11" text-anchor="middle" fill="#630E26" font-family="JetBrains Mono,monospace" font-size="6.5" font-weight="700">N</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="drone-hud-corner" id="droneCamBadge">ALT 120M · 90° OVERHEAD</div>
+          <div class="drone-hud-info" id="droneHudInfo">
+            <small id="hudTag">All Track Events</small>
+            <strong id="hudMark">33 Achievements</strong>
+            <span id="hudSub">7× District Winner · 3× DSO Champion</span>
+          </div>
+        </div>
+
+        <div class="drone-event-tabs" role="tablist" aria-label="Highlight event on track">
+          <button class="drone-tab active" data-ev="all">All Events</button>
+          <button class="drone-tab" data-ev="relay">4×100m Relay (47.07s)</button>
+          <button class="drone-tab" data-ev="100m">100m Sprint (12.60s)</button>
+          <button class="drone-tab" data-ev="60m">60m Sprint (7.19s)</button>
+          <button class="drone-tab" data-ev="split">First-Leg Split (10.97s)</button>
+          <button class="drone-tab" data-ev="lj">Long Jump (4.90m)</button>
+        </div>
       </div>
     </div>
   </section>
-</main>
 
+  <!-- 02 / PERSONAL BESTS & SPLIT VISUALIZER -->
+  <section class="ath-sec reveal" id="ath-records">
+    <div class="wrap">
+      <div class="ath-sec-head">
+        <div>
+          <span class="ath-eyebrow">02 / Official Marks</span>
+          <h2>Personal Bests &amp; <span class="accent">Splits.</span></h2>
+        </div>
+        <p class="ath-sec-sub">Verified sprint, relay, and field benchmarks across district, DSO, state, and zonal state-level competitions.</p>
+      </div>
+
+      <div class="pb-grid">
+        <article class="pb-card" style="--pb-accent:#9C7228">
+          <div class="pb-top"><span class="pb-event">Relay First Leg</span><span class="pb-badge gold">Zonal State</span></div>
+          <div class="pb-num"><span data-count="10.97" data-dec="2">10.97</span><small>SEC</small></div>
+          <p class="pb-desc">Best individual relay split on the opening leg at Zonal State Level competition.</p>
+        </article>
+        <article class="pb-card">
+          <div class="pb-top"><span class="pb-event">100m Sprint</span><span class="pb-badge">Personal Best</span></div>
+          <div class="pb-num"><span data-count="12.60" data-dec="2">12.60</span><small>SEC</small></div>
+          <p class="pb-desc">Career-best 100m dash. Placed 4th overall at the 2026 District Level championship.</p>
+        </article>
+        <article class="pb-card">
+          <div class="pb-top"><span class="pb-event">60m Sprint</span><span class="pb-badge">Personal Best</span></div>
+          <div class="pb-num"><span data-count="7.19" data-dec="2">7.19</span><small>SEC</small></div>
+          <p class="pb-desc">Short-sprint acceleration benchmark emphasizing reaction time and drive phase.</p>
+        </article>
+        <article class="pb-card">
+          <div class="pb-top"><span class="pb-event">4×100m Relay Team</span><span class="pb-badge">2024 Record</span></div>
+          <div class="pb-num"><span data-count="47.07" data-dec="2">47.07</span><small>SEC</small></div>
+          <p class="pb-desc">Official squad relay record established during the 2024 competitive season.</p>
+        </article>
+        <article class="pb-card" style="--pb-accent:#9C7228">
+          <div class="pb-top"><span class="pb-event">Long Jump</span><span class="pb-badge gold">Bronze Medal</span></div>
+          <div class="pb-num"><span data-count="4.90" data-dec="2">4.90</span><small>M</small></div>
+          <p class="pb-desc">District Level Bronze Medal mark combining sprint velocity with takeoff lift.</p>
+        </article>
+        <article class="pb-card">
+          <div class="pb-top"><span class="pb-event">State-Level 100m</span><span class="pb-badge">Dec 2025</span></div>
+          <div class="pb-num"><span data-count="13.26" data-dec="2">13.26</span><small>SEC</small></div>
+          <p class="pb-desc">Official 100m sprint mark recorded at State-Level competition in December 2025.</p>
+        </article>
+      </div>
+
+      <!-- Straightaway Split Comparator -->
+      <div class="sim-card">
+        <div class="sim-head">
+          <div>
+            <h3>Straightaway Split Comparison</h3>
+            <p>Replay Rohan's recorded times side-by-side on a pink-red 100m lane layout.</p>
+          </div>
+          <div class="sim-controls">
+            <span class="signal-tag" id="simSignal">Ready</span>
+            <div class="stopwatch" id="simClock">00.00s</div>
+            <div class="seg-mini" role="group" aria-label="Playback speed">
+              <button type="button" data-spd="1">1× Real</button>
+              <button type="button" class="active" data-spd="2.5">2.5×</button>
+            </div>
+            <button class="ath-btn primary" id="simStartBtn" type="button" style="padding:10px 18px">Start Race</button>
+            <button class="ath-btn outline" id="simResetBtn" type="button" style="padding:10px 13px" aria-label="Reset race">↺</button>
+          </div>
+        </div>
+
+        <div class="track-straight" aria-label="4-lane straightaway pace comparison">
+          <div class="track-60m-line"><span>60M</span></div>
+          <div class="track-finish-line" aria-hidden="true"></div>
+
+          <div class="s-lane">
+            <div class="s-label"><b>LN 1 · Split</b><small>10.97s · 100m</small></div>
+            <div class="s-course"><div class="s-trail" id="trail0"></div><div class="s-runner" id="run0">1</div><span class="s-res" id="res0">10.97s</span></div>
+          </div>
+          <div class="s-lane">
+            <div class="s-label"><b>LN 2 · 100m PB</b><small>12.60s · 100m</small></div>
+            <div class="s-course"><div class="s-trail" id="trail1"></div><div class="s-runner" id="run1">2</div><span class="s-res" id="res1">12.60s</span></div>
+          </div>
+          <div class="s-lane">
+            <div class="s-label"><b>LN 3 · State</b><small>13.26s · 100m</small></div>
+            <div class="s-course"><div class="s-trail" id="trail2"></div><div class="s-runner" id="run2">3</div><span class="s-res" id="res2">13.26s</span></div>
+          </div>
+          <div class="s-lane">
+            <div class="s-label"><b>LN 4 · 60m PB</b><small>7.19s · 60m</small></div>
+            <div class="s-course"><div class="s-trail" id="trail3"></div><div class="s-runner" id="run3">4</div><span class="s-res" id="res3">7.19s</span></div>
+          </div>
+        </div>
+        <div class="sim-note">
+          <span>* Uniform-pace comparison mapped to recorded marks (LN 4 stops at the 60m mark).</span>
+          <span>Toggle 1× Real for authentic stopwatch duration.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / HONORS & MEDALS CABINET -->
+  <section class="ath-sec tinted reveal" id="ath-medals">
+    <div class="wrap">
+      <div class="ath-sec-head">
+        <div>
+          <span class="ath-eyebrow">03 / Honors &amp; Medals</span>
+          <h2>Championship <span class="accent">Cabinet.</span></h2>
+        </div>
+        <p class="ath-sec-sub">Highlighting career milestones alongside individual podium medals and records. Click any card for details.</p>
+      </div>
+
+      <div class="ath-filters" role="tablist" aria-label="Filter athletic achievements">
+        <button class="ath-filter-btn active" data-afilter="all">All Honors</button>
+        <button class="ath-filter-btn" data-afilter="career">Career Titles</button>
+        <button class="ath-filter-btn" data-afilter="medal">Medals</button>
+        <button class="ath-filter-btn" data-afilter="relay">4×100m Relay</button>
+        <button class="ath-filter-btn" data-afilter="sprint">Sprints</button>
+        <button class="ath-filter-btn" data-afilter="field">Long Jump</button>
+      </div>
+
+      <div class="honors-grid" id="honorsGrid"></div>
+      <p class="cabinet-note">Silver and bronze medal photographs are studio-rendered commemorative visuals illustrating Rohan's verified honors.</p>
+    </div>
+  </section>
+
+  <!-- 04 / GALLERY -->
+  <section class="ath-sec reveal" id="ath-gallery">
+    <div class="wrap">
+      <div class="ath-sec-head">
+        <div>
+          <span class="ath-eyebrow">04 / Visual Archive</span>
+          <h2>Athlete <span class="accent">Gallery.</span></h2>
+        </div>
+        <p class="ath-sec-sub">Click any photograph to open the fullscreen gallery viewer with keyboard arrow navigation.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- 05 / TIMELINE -->
+  <section class="ath-sec tinted reveal" id="ath-timeline">
+    <div class="wrap">
+      <div class="ath-sec-head">
+        <div>
+          <span class="ath-eyebrow">05 / 2014 – 2026</span>
+          <h2>Athletic <span class="accent">Journey.</span></h2>
+        </div>
+        <p class="ath-sec-sub">Twelve-plus years of structured training, district titles, DSO championships, zonal records, and steady progression.</p>
+      </div>
+
+      <div class="ath-timeline">
+        <article class="ath-ev">
+          <div class="ath-ev-year">2014</div>
+          <div class="ath-ev-body">
+            <h3>Foundation in Competitive Athletics</h3>
+            <p>Entered competitive track and field, building long-term discipline around sprint mechanics, consistency, and race preparation.</p>
+          </div>
+          <span class="ath-ev-tag">Origin · 12+ Yrs</span>
+        </article>
+        <article class="ath-ev highlight">
+          <div class="ath-ev-year">2014–2026</div>
+          <div class="ath-ev-body">
+            <h3>33 Total Achievements · 7× District Winner · 3× DSO Champion</h3>
+            <p>Accumulated 33 documented achievements till date across district, DSO, and zonal state competitions, including Zonal Records.</p>
+          </div>
+          <span class="ath-ev-tag">Career Milestone</span>
+        </article>
+        <article class="ath-ev">
+          <div class="ath-ev-year">2023</div>
+          <div class="ath-ev-body">
+            <h3>DSO U-19 4×100m Relay — 2nd Place</h3>
+            <p>Claimed runner-up podium finish at District Level in the DSO U-19 4×100m relay.</p>
+          </div>
+          <span class="ath-ev-tag">District Level</span>
+        </article>
+        <article class="ath-ev">
+          <div class="ath-ev-year">2024</div>
+          <div class="ath-ev-body">
+            <h3>4×100m Relay Team Record — 47.07s</h3>
+            <p>Recorded a team benchmark of 47.07 seconds across four synchronized sprint exchanges.</p>
+          </div>
+          <span class="ath-ev-tag">47.07s Record</span>
+        </article>
+        <article class="ath-ev">
+          <div class="ath-ev-year">Zonal State</div>
+          <div class="ath-ev-body">
+            <h3>Zonal Records &amp; First-Leg Split — 10.97s</h3>
+            <p>Delivered a best individual opening-leg relay split of 10.97 seconds at Zonal State Level competition.</p>
+          </div>
+          <span class="ath-ev-tag">First Leg · 10.97s</span>
+        </article>
+        <article class="ath-ev">
+          <div class="ath-ev-year">Dec 2025</div>
+          <div class="ath-ev-body">
+            <h3>State-Level Competition — 100m Sprint</h3>
+            <p>Competed on the state stage in the 100m sprint with an official time of 13.26 seconds.</p>
+          </div>
+          <span class="ath-ev-tag">13.26s · State</span>
+        </article>
+        <article class="ath-ev">
+          <div class="ath-ev-year">District</div>
+          <div class="ath-ev-body">
+            <h3>Long Jump — Bronze Medal (4.90m)</h3>
+            <p>Secured a District Level Bronze Medal in Long Jump with a 4.90-meter jump.</p>
+          </div>
+          <span class="ath-ev-tag">4.90m Bronze</span>
+        </article>
+        <article class="ath-ev">
+          <div class="ath-ev-year">2026</div>
+          <div class="ath-ev-body">
+            <h3>4×100m Relay Silver &amp; 100m Sprint 4th Place</h3>
+            <p>Earned Silver Medal in the 4×100m Relay and placed 4th in the 100m Sprint final at District Level.</p>
+          </div>
+          <span class="ath-ev-tag">Silver · 4th 100m</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / DISCIPLINES & DUAL IDENTITY -->
+  <section class="ath-sec reveal" id="ath-disciplines">
+    <div class="wrap">
+      <div class="ath-sec-head">
+        <div>
+          <span class="ath-eyebrow">06 / Specializations</span>
+          <h2>Four Core <span class="accent">Events.</span></h2>
+        </div>
+        <p class="ath-sec-sub">Precision starts, rhythmic sprinting, clean baton exchanges, and explosive horizontal jumps.</p>
+      </div>
+
+      <div class="disc-grid">
+        <div class="disc-card" style="--dw:94%">
+          <h3>100m Sprint</h3>
+          <div class="d-stat">PB · 12.60s</div>
+          <p>4th Place at District Level (2026) and 13.26s at State-Level competition (Dec 2025).</p>
+          <div class="disc-bar"><i></i></div>
+        </div>
+        <div class="disc-card" style="--dw:90%">
+          <h3>60m Sprint</h3>
+          <div class="d-stat">PB · 7.19s</div>
+          <p>Focused on starting-block reaction and explosive acceleration through the drive phase.</p>
+          <div class="disc-bar"><i></i></div>
+        </div>
+        <div class="disc-card" style="--dw:98%">
+          <h3>4×100m Relay</h3>
+          <div class="d-stat">47.07s Team · 10.97s Split</div>
+          <p>District Silver (2026), DSO U-19 2nd Place (2023), and Zonal State opening-leg speed.</p>
+          <div class="disc-bar"><i></i></div>
+        </div>
+        <div class="disc-card" style="--dw:84%">
+          <h3>Long Jump</h3>
+          <div class="d-stat">Bronze · 4.90m</div>
+          <p>District Level Bronze Medal built on controlled approach speed and clean board takeoff.</p>
+          <div class="disc-bar"><i></i></div>
+        </div>
+      </div>
+
+      <div class="ath-bridge">
+        <div style="position:relative;z-index:1">
+          <span class="ath-eyebrow light">Athlete × Engineer</span>
+          <h3>Discipline on the track.<br>Precision in engineering.</h3>
+          <p>Twelve years of measuring splits, showing up daily, and performing in finals translate directly into my Data Science, Machine Learning, and Agentic AI work.</p>
+        </div>
+        <div style="position:relative;z-index:1">
+          <button class="ath-btn on-dark" type="button" data-switch="academics">Switch to Academics Portfolio →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="ath-sec reveal" id="ath-contact" style="padding-top:64px">
+    <div class="wrap">
+      <div class="ath-contact">
+        <span class="ath-eyebrow" style="justify-content:center">Connect</span>
+        <h2>Let's stay in touch.</h2>
+        <p>Open to athletics collaborations, track &amp; field meets, relay opportunities, and AI / Data Science projects.</p>
+        <div class="contact-row">
+          <a class="ath-btn primary" href="mailto:stds9308@gmail.com">✉ stds9308@gmail.com</a>
+          <button class="ath-btn outline copy-email-btn" type="button">Copy Email</button>
+          <a class="ath-btn outline" href="https://instagram.com/ronaldo_1878_/" target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a class="ath-btn outline" href="https://www.linkedin.com/in/rohan-naik-87a4b33b0/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="ath-btn outline" href="https://github.com/stds9308Rohan" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
 <footer class="wrap">
-  <span>© <span id="year"></span> ROHAN NAIK · MUMBAI, INDIA · HOSTED ON GITHUB PAGES</span>
-  <span><a href="https://github.com/stds9308Rohan/stds9308Rohan" target="_blank" rel="noreferrer">SOURCE ↗</a> &nbsp;·&nbsp; <a href="#home">BACK TO TOP ↑</a></span>
+  <span>© <span id="year"></span> ROHAN NAIK · MUMBAI, INDIA · <span id="footerModeLabel">AI &amp; DATA SCIENCE PORTFOLIO</span></span>
+  <span>
+    <button type="button" id="footerSwitchBtn" style="background:none;border:0;color:var(--sky);font:inherit;cursor:pointer;padding:0;text-transform:uppercase">SWITCH TO ATHLETICS →</button>
+    &nbsp;·&nbsp; <a href="https://github.com/stds9308Rohan/stds9308Rohan" target="_blank" rel="noreferrer">SOURCE ↗</a>
+    &nbsp;·&nbsp; <a href="#top" id="footerTop">BACK TO TOP ↑</a>
+  </span>
 </footer>
+
+<!-- ACHIEVEMENT DETAIL MODAL -->
+<div class="modal-backdrop" id="honorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="honorClose" aria-label="Close modal">✕</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-content">
+      <div class="honor-level" id="modalLevel"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-meta">
+        <div class="mm-box"><small>Result / Honor</small><strong id="modalMark"></strong></div>
+        <div class="mm-box"><small>Event / Scope</small><strong id="modalEvent"></strong></div>
+        <div class="mm-box"><small>Stage / Year</small><strong id="modalYear"></strong></div>
+      </div>
+      <div class="modal-nav">
+        <button class="ath-btn outline" id="modalPrev" type="button">← Previous</button>
+        <button class="ath-btn primary" id="modalNext" type="button">Next Honor →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULLSCREEN GALLERY LIGHTBOX -->
+<div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="modal-close" id="lbClose" aria-label="Close image viewer">✕</button>
+  <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous image">‹</button>
+  <div class="lightbox-inner">
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+  <button class="lb-arrow lb-next" id="lbNext" aria-label="Next image">›</button>
+</div>
 
 <button id="topBtn" aria-label="Back to top">↑</button>
 <div class="toast" id="toast">Email copied to clipboard!</div>
 
 <script>
+/* ========================= DUAL MODE SWITCHER ========================= */
+const body = document.body;
+const modeAcaBtn = document.getElementById("modeAcademicsBtn");
+const modeAthBtn = document.getElementById("modeAthleticsBtn");
+const academicsView = document.getElementById("academicsView");
+const athleticsView = document.getElementById("athleticsView");
+const navAca = document.getElementById("navAcademics");
+const navAth = document.getElementById("navAthletics");
+const mobAca = document.getElementById("mobLinksAcademics");
+const mobAth = document.getElementById("mobLinksAthletics");
+const themeMeta = document.getElementById("themeColorMeta");
+const footerModeLabel = document.getElementById("footerModeLabel");
+const footerSwitchBtn = document.getElementById("footerSwitchBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const menuBtn = document.getElementById("menuBtn");
+
+let currentMode = "academics";
+let countersPlayed = false;
+
+function setMode(mode, { scrollTop = true, updateUrl = true } = {}) {
+  if (mode !== "athletics") mode = "academics";
+  currentMode = mode;
+  body.dataset.mode = mode;
+  const isAth = mode === "athletics";
+
+  modeAcaBtn.classList.toggle("active", !isAth);
+  modeAcaBtn.setAttribute("aria-selected", String(!isAth));
+  modeAthBtn.classList.toggle("active", isAth);
+  modeAthBtn.setAttribute("aria-selected", String(isAth));
+
+  academicsView.classList.toggle("active", !isAth);
+  athleticsView.classList.toggle("active", isAth);
+  navAca.hidden = isAth;
+  navAth.hidden = !isAth;
+  mobAca.hidden = isAth;
+  mobAth.hidden = !isAth;
+  mobileMenu.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+
+  themeMeta.setAttribute("content", isAth ? "#FFFFFF" : "#050816");
+  document.title = isAth
+    ? "Rohan Naik — Athletics & Track Achievements (2014–2026)"
+    : "Rohan Naik — AI, Data Science & Engineering Portfolio";
+  footerModeLabel.textContent = isAth
+    ? "ATHLETICS & TRACK SHOWCASE (2014–2026)"
+    : "AI & DATA SCIENCE PORTFOLIO";
+  footerSwitchBtn.textContent = isAth ? "← SWITCH TO ACADEMICS" : "SWITCH TO ATHLETICS →";
+  footerSwitchBtn.style.color = isAth ? "#B51F47" : "#38bdf8";
+
+  if (updateUrl) history.replaceState(null, "", isAth ? "#athletics" : "#home");
+  if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+
+  const activePane = isAth ? athleticsView : academicsView;
+  requestAnimationFrame(() => {
+    activePane.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    if (isAth) {
+      initDronePaths();
+      if (!droneRaf) startDroneAnim();
+      if (!countersPlayed) { countersPlayed = true; animateAthCounters(); }
+    }
+  });
+}
+
+modeAcaBtn.addEventListener("click", () => setMode("academics"));
+modeAthBtn.addEventListener("click", () => setMode("athletics"));
+footerSwitchBtn.addEventListener("click", () => setMode(currentMode === "athletics" ? "academics" : "athletics"));
+document.querySelectorAll("[data-switch]").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.switch)));
+document.getElementById("brandLink").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+document.getElementById("footerTop").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+/* ========================= ACADEMICS LOGIC ========================= */
 const GITHUB_USER = "stds9308Rohan";
-
 const PROJECTS = [
-  {
-    name: "STORMX",
-    title: "STORMX Weather Intelligence",
-    category: "geo",
-    icon: "🌪️",
-    accent: "linear-gradient(90deg,#06b6d4,#3b82f6)",
-    accentSolid: "#38bdf8",
-    glow: "rgba(6,182,212,.25)",
-    desc: "Global meteorological intelligence & geospatial platform featuring Mission Control, 3D globe explorer, cyclone/tornado tracking, radar & satellite views, and a FastAPI weather backend.",
-    tags: ["Next.js", "TypeScript", "JavaScript", "FastAPI", "PostgreSQL", "Leaflet"],
-    url: "https://github.com/stds9308Rohan/STORMX",
-    stars: 2, forks: 0, updated: "2026-12"
-  },
-  {
-    name: "Agent-Harness-Engineering",
-    title: "Agent Harness Engineering",
-    category: "ai",
-    icon: "🤖",
-    accent: "linear-gradient(90deg,#8b5cf6,#ec4899)",
-    accentSolid: "#a78bfa",
-    glow: "rgba(139,92,246,.28)",
-    desc: "8-module engineering runtime for reliable AI agents using Microsoft Agent Framework & Python 3.12 — covering MCP tool calling, memory, multi-agent orchestration, evaluation, and observability.",
-    tags: ["Python 3.12", "Agent Framework", "MCP", "Multi-Agent", "LLMs"],
-    url: "https://github.com/stds9308Rohan/Agent-Harness-Engineering",
-    stars: 0, forks: 0, updated: "2026-12"
-  },
-  {
-    name: "RealEstate-Price-Prediction-Dashboard",
-    title: "Real Estate Price Prediction",
-    category: "ml",
-    icon: "🏠",
-    accent: "linear-gradient(90deg,#10b981,#06b6d4)",
-    accentSolid: "#34d399",
-    glow: "rgba(16,185,129,.22)",
-    desc: "End-to-end property valuation system powered by feature engineering, Random Forest regression, model evaluation, and an interactive prediction dashboard.",
-    tags: ["Python", "Scikit-learn", "Random Forest", "Pandas", "Jupyter"],
-    url: "https://github.com/stds9308Rohan/RealEstate-Price-Prediction-Dashboard",
-    stars: 1, forks: 0, updated: "2026-06"
-  },
-  {
-    name: "Heart-disease-Analysis-with-Dashboard",
-    title: "Heart Disease Risk Dashboard",
-    category: "ml",
-    icon: "❤️",
-    accent: "linear-gradient(90deg,#f43f5e,#f59e0b)",
-    accentSolid: "#fb7185",
-    glow: "rgba(244,63,94,.22)",
-    desc: "Clinical dataset EDA, preprocessing, statistical correlation visualizations, and an interactive Tkinter desktop GUI for estimating heart disease risk.",
-    tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "Tkinter"],
-    url: "https://github.com/stds9308Rohan/Heart-disease-Analysis-with-Dashboard",
-    stars: 2, forks: 0, updated: "2026-06"
-  },
-  {
-    name: "DAA-Practicals",
-    title: "DAA Practicals in Python",
-    category: "dsa",
-    icon: "🧩",
-    accent: "linear-gradient(90deg,#f59e0b,#eab308)",
-    accentSolid: "#fbbf24",
-    glow: "rgba(245,158,11,.2)",
-    desc: "Design & Analysis of Algorithms coursework implementations in Python covering arrays, matrices, recursion, stacks, linked lists, searching, and sorting.",
-    tags: ["Python", "Algorithms", "Data Structures", "DAA"],
-    url: "https://github.com/stds9308Rohan/DAA-Practicals",
-    stars: 0, forks: 0, updated: "2026-09"
-  },
-  {
-    name: "my-data-science-journey",
-    title: "My Data Science Journey",
-    category: "dsa",
-    icon: "📚",
-    accent: "linear-gradient(90deg,#3b82f6,#8b5cf6)",
-    accentSolid: "#60a5fa",
-    glow: "rgba(59,130,246,.22)",
-    desc: "Structured learning log documenting progression from Python, NumPy, Pandas, and SQL through Statistics, Machine Learning, DSA, and applied projects.",
-    tags: ["Python", "NumPy", "Pandas", "SQL", "Statistics", "ML"],
-    url: "https://github.com/stds9308Rohan/my-data-science-journey",
-    stars: 0, forks: 0, updated: "2026-08"
-  }
+  { name:"STORMX", title:"STORMX Weather Intelligence", category:"geo", icon:"🌪️", accent:"linear-gradient(90deg,#06b6d4,#3b82f6)", accentSolid:"#38bdf8", glow:"rgba(6,182,212,.25)", desc:"Global meteorological intelligence & geospatial platform featuring Mission Control, 3D globe explorer, cyclone/tornado tracking, radar & satellite views, and a FastAPI weather backend.", tags:["Next.js","TypeScript","JavaScript","FastAPI","PostgreSQL","Leaflet"], url:"https://github.com/stds9308Rohan/STORMX", stars:2, forks:0, updated:"2026-12" },
+  { name:"Agent-Harness-Engineering", title:"Agent Harness Engineering", category:"ai", icon:"🤖", accent:"linear-gradient(90deg,#8b5cf6,#ec4899)", accentSolid:"#a78bfa", glow:"rgba(139,92,246,.28)", desc:"8-module engineering runtime for reliable AI agents using Microsoft Agent Framework & Python 3.12 — covering MCP tool calling, memory, multi-agent orchestration, evaluation, and observability.", tags:["Python 3.12","Agent Framework","MCP","Multi-Agent","LLMs"], url:"https://github.com/stds9308Rohan/Agent-Harness-Engineering", stars:0, forks:0, updated:"2026-12" },
+  { name:"RealEstate-Price-Prediction-Dashboard", title:"Real Estate Price Prediction", category:"ml", icon:"🏠", accent:"linear-gradient(90deg,#10b981,#06b6d4)", accentSolid:"#34d399", glow:"rgba(16,185,129,.22)", desc:"End-to-end property valuation system powered by feature engineering, Random Forest regression, model evaluation, and an interactive prediction dashboard.", tags:["Python","Scikit-learn","Random Forest","Pandas","Jupyter"], url:"https://github.com/stds9308Rohan/RealEstate-Price-Prediction-Dashboard", stars:1, forks:0, updated:"2026-06" },
+  { name:"Heart-disease-Analysis-with-Dashboard", title:"Heart Disease Risk Dashboard", category:"ml", icon:"❤️", accent:"linear-gradient(90deg,#f43f5e,#f59e0b)", accentSolid:"#fb7185", glow:"rgba(244,63,94,.22)", desc:"Clinical dataset EDA, preprocessing, statistical correlation visualizations, and an interactive Tkinter desktop GUI for estimating heart disease risk.", tags:["Python","Pandas","Matplotlib","Seaborn","Tkinter"], url:"https://github.com/stds9308Rohan/Heart-disease-Analysis-with-Dashboard", stars:2, forks:0, updated:"2026-06" },
+  { name:"DAA-Practicals", title:"DAA Practicals in Python", category:"dsa", icon:"🧩", accent:"linear-gradient(90deg,#f59e0b,#eab308)", accentSolid:"#fbbf24", glow:"rgba(245,158,11,.2)", desc:"Design & Analysis of Algorithms coursework implementations in Python covering arrays, matrices, recursion, stacks, linked lists, searching, and sorting.", tags:["Python","Algorithms","Data Structures","DAA"], url:"https://github.com/stds9308Rohan/DAA-Practicals", stars:0, forks:0, updated:"2026-09" },
+  { name:"my-data-science-journey", title:"My Data Science Journey", category:"dsa", icon:"📚", accent:"linear-gradient(90deg,#3b82f6,#8b5cf6)", accentSolid:"#60a5fa", glow:"rgba(59,130,246,.22)", desc:"Structured learning log documenting progression from Python, NumPy, Pandas, and SQL through Statistics, Machine Learning, DSA, and applied projects.", tags:["Python","NumPy","Pandas","SQL","Statistics","ML"], url:"https://github.com/stds9308Rohan/my-data-science-journey", stars:0, forks:0, updated:"2026-08" }
 ];
-
 const FALLBACK_LANGS = [
-  { name: "JavaScript", bytes: 4939705, color: "#facc15" },
-  { name: "Jupyter Notebook", bytes: 900345, color: "#fb923c" },
-  { name: "TypeScript", bytes: 402005, color: "#3b82f6" },
-  { name: "Python", bytes: 416954, color: "#38bdf8" },
-  { name: "CSS", bytes: 157369, color: "#a855f7" },
-  { name: "HTML", bytes: 23139, color: "#f43f5e" }
+  { name:"JavaScript", bytes:4939705, color:"#facc15" },
+  { name:"Jupyter Notebook", bytes:900345, color:"#fb923c" },
+  { name:"TypeScript", bytes:402005, color:"#3b82f6" },
+  { name:"Python", bytes:416954, color:"#38bdf8" },
+  { name:"CSS", bytes:157369, color:"#a855f7" },
+  { name:"HTML", bytes:23139, color:"#f43f5e" }
 ];
-
 const MONTHLY = [
-  { m: "Jan", v: 0 }, { m: "Feb", v: 0 }, { m: "Mar", v: 0 }, { m: "Apr", v: 0 },
-  { m: "May", v: 0 }, { m: "Jun", v: 7 }, { m: "Jul", v: 1 }, { m: "Aug", v: 51 },
-  { m: "Sep", v: 4 }, { m: "Oct", v: 3 }, { m: "Nov", v: 22 }, { m: "Dec", v: 81 }
+  {m:"Jan",v:0},{m:"Feb",v:0},{m:"Mar",v:0},{m:"Apr",v:0},{m:"May",v:0},{m:"Jun",v:7},
+  {m:"Jul",v:1},{m:"Aug",v:51},{m:"Sep",v:4},{m:"Oct",v:3},{m:"Nov",v:22},{m:"Dec",v:81}
 ];
-
-const LANG_COLORS = {
-  Python: "#38bdf8", "Jupyter Notebook": "#fb923c", JavaScript: "#facc15",
-  TypeScript: "#3b82f6", HTML: "#f43f5e", CSS: "#a855f7", Shell: "#34d399"
-};
 
 function renderProjects(filter = "all") {
   const grid = document.getElementById("projGrid");
   const list = filter === "all" ? PROJECTS : PROJECTS.filter(p => p.category === filter);
   grid.innerHTML = list.map(p => `
     <article class="proj" style="--accent:${p.accent};--accent-solid:${p.accentSolid};--glow:${p.glow}">
-      <div class="proj-top">
-        <div class="proj-icon">${p.icon}</div>
-        <div class="proj-stats"><span>★ ${p.stars}</span><span>⑂ ${p.forks}</span></div>
-      </div>
-      <h3>${p.title}</h3>
-      <p>${p.desc}</p>
+      <div class="proj-top"><div class="proj-icon">${p.icon}</div><div class="proj-stats"><span>★ ${p.stars}</span><span>⑂ ${p.forks}</span></div></div>
+      <h3>${p.title}</h3><p>${p.desc}</p>
       <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-      <div class="proj-foot">
-        <a class="proj-link" href="${p.url}" target="_blank" rel="noreferrer">Explore Repository ↗</a>
-        <span class="proj-date">${p.updated}</span>
-      </div>
-    </article>
-  `).join("");
+      <div class="proj-foot"><a class="proj-link" href="${p.url}" target="_blank" rel="noreferrer">Explore Repository ↗</a><span class="proj-date">${p.updated}</span></div>
+    </article>`).join("");
 }
-
-function fmtBytes(b) {
-  if (b >= 1e6) return (b / 1e6).toFixed(2) + " MB";
-  if (b >= 1e3) return (b / 1e3).toFixed(1) + " KB";
-  return b + " B";
-}
-
+function fmtBytes(b) { return b >= 1e6 ? (b/1e6).toFixed(2)+" MB" : b >= 1e3 ? (b/1e3).toFixed(1)+" KB" : b+" B"; }
 function renderDonut(langs) {
-  const svg = document.getElementById("donutSvg");
-  const legend = document.getElementById("donutLegend");
-  const total = langs.reduce((a, b) => a + b.bytes, 0) || 1;
-  const cx = 110, cy = 110, r = 82, sw = 28;
-  let angle = -Math.PI / 2;
-  const gap = langs.length > 1 ? 0.04 : 0;
+  const svg = document.getElementById("donutSvg"), legend = document.getElementById("donutLegend");
+  const total = langs.reduce((a,b) => a+b.bytes, 0) || 1, cx=110, cy=110, r=82, sw=28;
+  let angle = -Math.PI/2, gap = langs.length > 1 ? 0.04 : 0;
   let paths = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e293b" stroke-width="${sw}" opacity="0.5"/>`;
-
-  langs.forEach((l, idx) => {
-    const sweep = 2 * Math.PI * l.bytes / total;
-    const draw = Math.max(0.02, sweep - gap);
-    const a1 = angle + gap / 2, a2 = a1 + draw;
-    const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
-    const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
-    const large = draw > Math.PI ? 1 : 0;
-    const pct = ((l.bytes / total) * 100).toFixed(1);
-    paths += `<path class="donut-slice" data-idx="${idx}" data-name="${l.name}" data-pct="${pct}" d="M${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 ${large},1 ${x2.toFixed(2)},${y2.toFixed(2)}" fill="none" stroke="${l.color}" stroke-width="${sw}" stroke-linecap="butt"><title>${l.name}: ${pct}% (${fmtBytes(l.bytes)})</title></path>`;
+  langs.forEach((l,idx) => {
+    const sweep = 2*Math.PI*l.bytes/total, draw = Math.max(0.02,sweep-gap);
+    const a1 = angle+gap/2, a2 = a1+draw;
+    const x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1), x2=cx+r*Math.cos(a2), y2=cy+r*Math.sin(a2);
+    const large = draw > Math.PI ? 1 : 0, pct = ((l.bytes/total)*100).toFixed(1);
+    paths += `<path class="donut-slice" data-idx="${idx}" data-name="${l.name}" data-pct="${pct}" d="M${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 ${large},1 ${x2.toFixed(2)},${y2.toFixed(2)}" fill="none" stroke="${l.color}" stroke-width="${sw}"><title>${l.name}: ${pct}% (${fmtBytes(l.bytes)})</title></path>`;
     angle += sweep;
   });
   svg.innerHTML = paths;
   document.getElementById("donutVal").textContent = langs.length;
   document.getElementById("donutLbl").textContent = "Languages";
-
   legend.innerHTML = langs.map(l => {
-    const pct = ((l.bytes / total) * 100).toFixed(1);
-    return `
-      <div class="leg-row">
-        <span class="leg-dot" style="background:${l.color};box-shadow:0 0 8px ${l.color}"></span>
-        <span style="font-weight:600;color:#e2e8f0">${l.name}</span>
-        <span style="font:700 12px 'JetBrains Mono',monospace;color:${l.color}">${pct}%</span>
-        <div class="leg-bar"><i style="width:${pct}%;background:${l.color}"></i></div>
-      </div>`;
+    const pct = ((l.bytes/total)*100).toFixed(1);
+    return `<div class="leg-row"><span class="leg-dot" style="background:${l.color};box-shadow:0 0 8px ${l.color}"></span><span style="font-weight:600;color:#e2e8f0">${l.name}</span><span style="font:700 12px 'JetBrains Mono',monospace;color:${l.color}">${pct}%</span><div class="leg-bar"><i style="width:${pct}%;background:${l.color}"></i></div></div>`;
   }).join("");
-
   svg.querySelectorAll(".donut-slice").forEach(el => {
-    el.addEventListener("mouseenter", () => {
-      document.getElementById("donutVal").textContent = el.dataset.pct + "%";
-      document.getElementById("donutLbl").textContent = el.dataset.name;
-    });
-    el.addEventListener("mouseleave", () => {
-      document.getElementById("donutVal").textContent = langs.length;
-      document.getElementById("donutLbl").textContent = "Languages";
-    });
+    el.addEventListener("mouseenter", () => { document.getElementById("donutVal").textContent = el.dataset.pct+"%"; document.getElementById("donutLbl").textContent = el.dataset.name; });
+    el.addEventListener("mouseleave", () => { document.getElementById("donutVal").textContent = langs.length; document.getElementById("donutLbl").textContent = "Languages"; });
   });
 }
-
 function renderMonthlyChart() {
-  const svg = document.getElementById("barChartSvg");
-  const W = 540, H = 240, padL = 32, padR = 16, padT = 22, padB = 34;
-  const gw = W - padL - padR, gh = H - padT - padB;
-  const maxV = Math.max(...MONTHLY.map(d => d.v), 1);
-  const step = gw / MONTHLY.length;
-
-  let out = `<defs>
-    <linearGradient id="mBar" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#06b6d4"/>
-      <stop offset="55%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <linearGradient id="mArea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
-    </linearGradient>
-  </defs>`;
-
-  for (let i = 0; i < 4; i++) {
-    const y = padT + gh - (gh * i / 3);
-    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#334155" stroke-dasharray="4 6" stroke-opacity="0.5"/>`;
-    out += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10" font-family="JetBrains Mono,monospace">${Math.round(maxV * i / 3)}</text>`;
-  }
-
-  const pts = [];
-  MONTHLY.forEach((d, i) => {
-    const cx = padL + step * i + step / 2;
-    const bh = (gh * 0.92) * (d.v / maxV);
-    const y = padT + gh - bh;
-    pts.push([cx, y]);
-    out += `<rect class="mbar" data-m="${d.m}" data-v="${d.v}" x="${cx - 12}" y="${y}" width="24" height="${Math.max(2, bh)}" rx="5" fill="url(#mBar)" opacity="${d.v ? 0.85 : 0.25}" style="cursor:pointer"/>`;
-    out += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono,monospace">${d.m}</text>`;
-  });
-
-  let path = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const mx = (pts[i][0] + pts[i + 1][0]) / 2;
-    path += ` C${mx},${pts[i][1]} ${mx},${pts[i + 1][1]} ${pts[i + 1][0]},${pts[i + 1][1]}`;
-  }
-  const area = `${path} L${pts[pts.length - 1][0]},${padT + gh} L${pts[0][0]},${padT + gh} Z`;
-  out += `<path d="${area}" fill="url(#mArea)" pointer-events="none"/>`;
-  out += `<path d="${path}" fill="none" stroke="#f472b6" stroke-width="2.5" pointer-events="none"/>`;
-  pts.forEach(([x, y], i) => {
-    if (MONTHLY[i].v > 0) {
-      out += `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="#ec4899" stroke-width="2" pointer-events="none"/>`;
-    }
-  });
-  svg.innerHTML = out;
-
-  svg.querySelectorAll(".mbar").forEach(el => {
-    el.addEventListener("mouseenter", () => {
-      document.getElementById("barTip").textContent = `${el.dataset.m} 2026: ${el.dataset.v} contributions`;
-    });
-  });
+  const svg = document.getElementById("barChartSvg"), W=540, H=240, padL=32, padR=16, padT=22, padB=34;
+  const gw=W-padL-padR, gh=H-padT-padB, maxV=Math.max(...MONTHLY.map(d=>d.v),1), step=gw/MONTHLY.length;
+  let out = `<defs><linearGradient id="mBar" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#06b6d4"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient><linearGradient id="mArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f472b6" stop-opacity="0.34"/><stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/></linearGradient></defs>`;
+  for (let i=0;i<4;i++){const y=padT+gh-(gh*i/3);out+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#334155" stroke-dasharray="4 6" stroke-opacity="0.5"/><text x="${padL-8}" y="${y+4}" text-anchor="end" fill="#64748b" font-size="10" font-family="JetBrains Mono,monospace">${Math.round(maxV*i/3)}</text>`;}
+  const pts=[];
+  MONTHLY.forEach((d,i)=>{const cx=padL+step*i+step/2,bh=(gh*0.92)*(d.v/maxV),y=padT+gh-bh;pts.push([cx,y]);out+=`<rect class="mbar" data-m="${d.m}" data-v="${d.v}" x="${cx-12}" y="${y}" width="24" height="${Math.max(2,bh)}" rx="5" fill="url(#mBar)" opacity="${d.v?0.85:0.25}" style="cursor:pointer"/><text x="${cx}" y="${H-12}" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="JetBrains Mono,monospace">${d.m}</text>`;});
+  let path=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2;path+=` C${mx},${pts[i][1]} ${mx},${pts[i+1][1]} ${pts[i+1][0]},${pts[i+1][1]}`;}
+  out+=`<path d="${path} L${pts[pts.length-1][0]},${padT+gh} L${pts[0][0]},${padT+gh} Z" fill="url(#mArea)" pointer-events="none"/><path d="${path}" fill="none" stroke="#f472b6" stroke-width="2.5" pointer-events="none"/>`;
+  pts.forEach(([x,y],i)=>{if(MONTHLY[i].v>0)out+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="#ec4899" stroke-width="2" pointer-events="none"/>`;});
+  svg.innerHTML=out;
+  svg.querySelectorAll(".mbar").forEach(el=>el.addEventListener("mouseenter",()=>{document.getElementById("barTip").textContent=`${el.dataset.m} 2026: ${el.dataset.v} contributions`;}));
 }
-
 async function hydrateFromGitHub() {
   try {
-    const [uRes, rRes] = await Promise.all([
-      fetch(`https://api.github.com/users/${GITHUB_USER}`),
-      fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`)
-    ]);
+    const [uRes,rRes] = await Promise.all([fetch(`https://api.github.com/users/${GITHUB_USER}`),fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`)]);
     if (!uRes.ok || !rRes.ok) return;
-    const user = await uRes.json();
-    const repos = await rRes.json();
-    if (user.public_repos) document.getElementById("kpiRepos").textContent = user.public_repos;
-    if (user.avatar_url) document.getElementById("avatarImg").src = user.avatar_url;
-    const byName = new Map(repos.map(r => [r.name, r]));
-    PROJECTS.forEach(p => {
-      const live = byName.get(p.name);
-      if (live) {
-        p.stars = live.stargazers_count;
-        p.forks = live.forks_count;
-        if (live.pushed_at) p.updated = live.pushed_at.slice(0, 7);
+    const user=await uRes.json(), repos=await rRes.json();
+    if (user.public_repos) document.getElementById("kpiRepos").textContent=user.public_repos;
+    if (user.avatar_url) document.getElementById("avatarImg").src=user.avatar_url;
+    const byName=new Map(repos.map(r=>[r.name,r]));
+    PROJECTS.forEach(p=>{const live=byName.get(p.name);if(live){p.stars=live.stargazers_count;p.forks=live.forks_count;if(live.pushed_at)p.updated=live.pushed_at.slice(0,7);}});
+    const activeBtn=document.querySelector(".filter-btn.active");
+    renderProjects(activeBtn?activeBtn.dataset.filter:"all");
+    const status=document.getElementById("syncStatus");
+    if(status) status.textContent=`Live-synced with GitHub API (@${GITHUB_USER}) · ${user.followers} followers · ${user.public_repos} public repos.`;
+  } catch {}
+}
+const ROLES=["Data Science & AI Student","Machine Learning Builder","Agentic AI & MCP Explorer","Competitive Sprinter (Since 2014)"];
+let rIdx=0,cIdx=0,deleting=false;
+const typedEl=document.getElementById("typedRole");
+function typeLoop(){
+  const w=ROLES[rIdx];typedEl.textContent=deleting?w.slice(0,cIdx--):w.slice(0,cIdx++);
+  let d=deleting?38:68;
+  if(!deleting&&cIdx>w.length){deleting=true;d=1500;}else if(deleting&&cIdx<0){deleting=false;rIdx=(rIdx+1)%ROLES.length;cIdx=0;d=320;}
+  setTimeout(typeLoop,d);
+}
+
+/* ========================= DRONE VIEW TRACK ANIMATION ========================= */
+let dronePaths = null;
+let dronePlaying = true;
+let droneRaf = null;
+let droneTime = 0;
+let lastDroneTs = null;
+
+function initDronePaths() {
+  if (dronePaths) return;
+  const pRelay = document.getElementById("pathRelay");
+  const p100 = document.getElementById("path100");
+  const p60 = document.getElementById("path60");
+  const pSplit = document.getElementById("pathSplit");
+  const pLJ = document.getElementById("pathLongJump");
+  if (!pRelay) return;
+  dronePaths = {
+    relay: { path: pRelay, len: pRelay.getTotalLength(), el: document.getElementById("dotRelay"), ring: document.getElementById("ringRelay"), speed: 0.085 },
+    s100:  { path: p100,   len: p100.getTotalLength(),   el: document.getElementById("dot100"),   speed: 0.22 },
+    s60:   { path: p60,    len: p60.getTotalLength(),    el: document.getElementById("dot60"),    speed: 0.30 },
+    split: { path: pSplit, len: pSplit.getTotalLength(), el: document.getElementById("dotSplit"), speed: 0.125 },
+    lj:    { path: pLJ,    len: pLJ.getTotalLength(),    el: document.getElementById("dotLJ"),    speed: 0.20 }
+  };
+}
+
+function stepDrone(ts) {
+  if (currentMode !== "athletics") { droneRaf = null; lastDroneTs = null; return; }
+  if (!lastDroneTs) lastDroneTs = ts;
+  const dt = Math.min(0.05, (ts - lastDroneTs) / 1000);
+  lastDroneTs = ts;
+  if (dronePlaying && dronePaths) {
+    droneTime += dt;
+    Object.entries(dronePaths).forEach(([key, d]) => {
+      const t = (droneTime * d.speed) % 1;
+      const pt = d.path.getPointAtLength(t * d.len);
+      d.el.setAttribute("cx", pt.x.toFixed(1));
+      d.el.setAttribute("cy", pt.y.toFixed(1));
+      if (d.ring) {
+        d.ring.setAttribute("cx", pt.x.toFixed(1));
+        d.ring.setAttribute("cy", pt.y.toFixed(1));
       }
     });
-    const activeBtn = document.querySelector(".filter-btn.active");
-    renderProjects(activeBtn ? activeBtn.dataset.filter : "all");
-    const status = document.getElementById("syncStatus");
-    if (status) status.textContent = `Live-synced with GitHub API (@${GITHUB_USER}) · ${user.followers} followers · ${user.public_repos} public repos.`;
-  } catch (err) {
-    // Graceful static fallback already rendered
   }
+  droneRaf = requestAnimationFrame(stepDrone);
 }
 
-// Typing role loop
-const ROLES = [
-  "Data Science & AI Student",
-  "Machine Learning Builder",
-  "Agentic AI & MCP Explorer",
-  "Data Engineering & MLOps"
+function startDroneAnim() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Still place markers cleanly on first frame
+    initDronePaths();
+    if (dronePaths) {
+      Object.values(dronePaths).forEach(d => {
+        const pt = d.path.getPointAtLength(d.len * 0.35);
+        d.el.setAttribute("cx", pt.x.toFixed(1));
+        d.el.setAttribute("cy", pt.y.toFixed(1));
+        if (d.ring) { d.ring.setAttribute("cx", pt.x.toFixed(1)); d.ring.setAttribute("cy", pt.y.toFixed(1)); }
+      });
+    }
+    return;
+  }
+  if (!droneRaf) droneRaf = requestAnimationFrame(stepDrone);
+}
+
+const droneStage = document.getElementById("droneStage");
+const droneCamBadge = document.getElementById("droneCamBadge");
+const camFlatBtn = document.getElementById("camFlatBtn");
+const camTiltBtn = document.getElementById("camTiltBtn");
+const dronePlayBtn = document.getElementById("dronePlayBtn");
+
+camFlatBtn.addEventListener("click", () => {
+  camFlatBtn.classList.add("active"); camTiltBtn.classList.remove("active");
+  droneStage.classList.remove("tilt");
+  droneCamBadge.textContent = "ALT 120M · 90° OVERHEAD";
+});
+camTiltBtn.addEventListener("click", () => {
+  camTiltBtn.classList.add("active"); camFlatBtn.classList.remove("active");
+  droneStage.classList.add("tilt");
+  droneCamBadge.textContent = "ALT 65M · 3D DRONE SWEEP";
+});
+dronePlayBtn.addEventListener("click", () => {
+  dronePlaying = !dronePlaying;
+  dronePlayBtn.textContent = dronePlaying ? "Pause" : "Resume";
+  droneStage.classList.toggle("aerial-drift", dronePlaying);
+});
+
+const DRONE_INFO = {
+  all:   { tag:"All Track Events", mark:"33 Achievements", sub:"7× District Winner · 3× DSO Champion" },
+  relay: { tag:"4×100m Relay Circuit", mark:"47.07s Team Record", sub:"2023 2nd Place · 2026 Silver Medal" },
+  "100m":{ tag:"Home Straightaway · 100m", mark:"12.60s PB", sub:"District 4th (2026) · State 13.26s" },
+  "60m": { tag:"Acceleration Phase · 60m", mark:"7.19s PB", sub:"Explosive block start & drive phase" },
+  split: { tag:"Opening Leg · First Leg", mark:"10.97s Split", sub:"Zonal State Level · Zonal Records" },
+  lj:    { tag:"Infield Runway · Long Jump", mark:"4.90m Bronze", sub:"District Level Podium Finish" }
+};
+document.querySelectorAll(".drone-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".drone-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    const ev = tab.dataset.ev;
+    const info = DRONE_INFO[ev] || DRONE_INFO.all;
+    document.getElementById("hudTag").textContent = info.tag;
+    document.getElementById("hudMark").textContent = info.mark;
+    document.getElementById("hudSub").textContent = info.sub;
+
+    const map = { relay:"grpRelay", "100m":"grp100", "60m":"grp60", split:"grpSplit" };
+    ["grpRelay","grp100","grp60","grpSplit"].forEach(id => {
+      document.getElementById(id).classList.toggle("dim", ev !== "all" && map[ev] !== id);
+    });
+    const isLJDim = ev !== "all" && ev !== "lj";
+    document.getElementById("ljGroup").classList.toggle("dim", isLJDim);
+    document.getElementById("grpLJDot").classList.toggle("dim", isLJDim);
+  });
+});
+
+/* ========================= ATHLETICS HONORS & GALLERY ========================= */
+const HONORS = [
+  {
+    id:"career-33", categories:["career"],
+    tag:"Career Total", year:"2014–2026",
+    level:"Verified Career Summary",
+    title:"33 Total Achievements & 7× District Winner",
+    mark:"33 Total", event:"7× District Winner", stage:"2014 – Present",
+    styleClass:"", bigText:"33", bigSub:"TOTAL ACHIEVEMENTS",
+    desc:"Thirty-three documented athletics achievements earned till date since 2014, anchored by 7× District Winner honors across sprint, relay, and jump events."
+  },
+  {
+    id:"dso-champ", categories:["career"],
+    tag:"Championship", year:"3× Title",
+    level:"District Sports Office (DSO)",
+    title:"3× DSO Champion",
+    mark:"3× Champion", event:"DSO Meets", stage:"Career Titles",
+    styleClass:"deep", bigText:"3×", bigSub:"DSO CHAMPION",
+    desc:"Three-time DSO Champion — demonstrating sustained competitive excellence across school, U-19, and district-level championship meets."
+  },
+  {
+    id:"zonal-records", categories:["career","relay","sprint"],
+    tag:"Zonal Stage", year:"Zonal",
+    level:"Zonal State Competition",
+    title:"Zonal Records & 10.97s First-Leg Split",
+    mark:"10.97s", event:"Zonal Records", stage:"Zonal State Level",
+    styleClass:"blush", bigText:"10.97s", bigSub:"ZONAL RECORDS · LEG 1",
+    desc:"Holder of Zonal Records, highlighted by a best individual opening-leg (First Leg) relay split of 10.97 seconds at Zonal State Level competition."
+  },
+  {
+    id:"relay-2026", categories:["medal","relay"],
+    tag:"Silver Medal", year:"2026",
+    level:"District Level Championship",
+    title:"4×100m Relay — Silver Medal",
+    mark:"Silver", event:"4×100m Relay", stage:"District · 2026",
+    img:"assets/medal-silver-light.jpg",
+    desc:"Clinched the Silver Medal in the 4×100m Relay at the 2026 District Level competition through crisp baton exchanges and top-end sprint speed."
+  },
+  {
+    id:"dso-2023", categories:["medal","relay"],
+    tag:"2nd Place", year:"2023",
+    level:"DSO U-19 District Level",
+    title:"DSO U-19 4×100m Relay",
+    mark:"2nd Place", event:"4×100m Relay", stage:"District · 2023",
+    img:"assets/medal-silver-light.jpg",
+    desc:"Earned 2nd Place in the DSO U-19 4×100m Relay at District Level in 2023, reinforcing a strong multi-year relay podium legacy."
+  },
+  {
+    id:"lj-bronze", categories:["medal","field"],
+    tag:"Bronze Medal", year:"District",
+    level:"District Level Field Event",
+    title:"Long Jump — Bronze Medal (4.90m)",
+    mark:"4.90m", event:"Long Jump", stage:"District Level",
+    img:"assets/medal-bronze.jpg",
+    desc:"Awarded the District Level Bronze Medal in Long Jump with an official mark of 4.90 meters, translating sprinting velocity into horizontal lift."
+  },
+  {
+    id:"relay-rec-2024", categories:["relay"],
+    tag:"Team Record", year:"2024",
+    level:"4×100m Relay Squad",
+    title:"4×100m Relay Team Record",
+    mark:"47.07s", event:"4×100m Relay", stage:"2024 Season",
+    styleClass:"", bigText:"47.07s", bigSub:"4×100M TEAM RECORD",
+    desc:"Part of the quartet that clocked a benchmark 47.07-second 4×100m relay team record during the 2024 season."
+  },
+  {
+    id:"dist-100m-2026", categories:["sprint"],
+    tag:"4th Place", year:"2026",
+    level:"District Level Championship",
+    title:"100m Sprint — 4th Place",
+    mark:"4th Place", event:"100m Sprint", stage:"District · 2026",
+    styleClass:"blush", bigText:"4th", bigSub:"100M DISTRICT · PB 12.60S",
+    desc:"Finished 4th Place overall in the 100m Sprint final at the 2026 District Level meet. Official 100m personal best stands at 12.60 seconds."
+  },
+  {
+    id:"state-100m-2025", categories:["sprint"],
+    tag:"State Mark", year:"Dec 2025",
+    level:"State-Level Competition",
+    title:"State-Level 100m Sprint",
+    mark:"13.26s", event:"100m Sprint", stage:"State · Dec 2025",
+    styleClass:"deep", bigText:"13.26s", bigSub:"STATE-LEVEL 100M",
+    desc:"Competed at State-Level competition in December 2025 in the marquee 100m sprint, recording an official time of 13.26 seconds."
+  }
 ];
-let rIdx = 0, cIdx = 0, deleting = false;
-const typedEl = document.getElementById("typedRole");
-function typeLoop() {
-  const word = ROLES[rIdx];
-  typedEl.textContent = deleting ? word.slice(0, cIdx--) : word.slice(0, cIdx++);
-  let delay = deleting ? 38 : 68;
-  if (!deleting && cIdx > word.length) { deleting = true; delay = 1500; }
-  else if (deleting && cIdx < 0) { deleting = false; rIdx = (rIdx + 1) % ROLES.length; cIdx = 0; delay = 320; }
-  setTimeout(typeLoop, delay);
+
+const GALLERY = [
+  { src:"assets/rohan-athletics-hero.jpg", tag:"Athlete Portrait", title:"Rohan Naik — Competitive Sprinter", cap:"Rohan Naik · Competitive Athletics (2014–2026)", featured:true },
+  { src:"assets/medal-silver-light.jpg", tag:"Commemorative Visual", title:"Silver Medal · 4×100m Relay", cap:"District 4×100m Relay Silver (2026) & DSO U-19 2nd Place (2023) — visual illustration" },
+  { src:"assets/medal-bronze.jpg", tag:"Commemorative Visual", title:"Bronze Medal · Long Jump 4.90m", cap:"District Long Jump Bronze Medal (4.90m) — visual illustration" },
+  { src:"assets/track-hero-bg.jpg", tag:"Track Atmosphere", title:"Wet Track Under Lights", cap:"Synthetic crimson running lanes" },
+  { src:"assets/sprint-blocks.jpg", tag:"Starting Line", title:"Starting Blocks · Drive Phase", cap:"60m (7.19s PB) & 100m (12.60s PB) sprint launch" }
+];
+
+let activeHonorList = HONORS, modalIdx = 0;
+function renderHonors(filter = "all") {
+  const grid = document.getElementById("honorsGrid");
+  activeHonorList = filter === "all" ? HONORS : HONORS.filter(h => h.categories.includes(filter));
+  grid.innerHTML = activeHonorList.map((h,i) => `
+    <article class="honor-card" data-idx="${i}" tabindex="0" role="button" aria-label="View ${h.title}">
+      <div class="honor-media ${h.img ? "photo" : ""}">
+        ${h.img
+          ? `<img src="${h.img}" alt="${h.title}" loading="lazy"/>`
+          : `<div class="honor-typographic ${h.styleClass}"><strong>${h.bigText}</strong><span>${h.bigSub}</span></div>`}
+        <span class="honor-tag-tl">${h.tag}</span>
+        <span class="honor-tag-tr">${h.year}</span>
+      </div>
+      <div class="honor-body">
+        <div class="honor-level">${h.level}</div>
+        <h3>${h.title}</h3>
+        <p>${h.desc}</p>
+        <div class="honor-foot"><span class="honor-mark">${h.mark}</span><span class="honor-link">Details ↗</span></div>
+      </div>
+    </article>`).join("");
+  grid.querySelectorAll(".honor-card").forEach(card => {
+    const open = () => openHonorModal(Number(card.dataset.idx));
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+}
+function openHonorModal(idx) {
+  modalIdx = (idx + activeHonorList.length) % activeHonorList.length;
+  const h = activeHonorList[modalIdx];
+  document.getElementById("modalMedia").innerHTML = h.img
+    ? `<img src="${h.img}" alt="${h.title}"/>`
+    : `<div class="honor-typographic ${h.styleClass}"><strong style="font-size:68px">${h.bigText}</strong><span>${h.bigSub}</span></div>`;
+  document.getElementById("modalLevel").textContent = h.level;
+  document.getElementById("modalTitle").textContent = h.title;
+  document.getElementById("modalDesc").textContent = h.desc;
+  document.getElementById("modalMark").textContent = h.mark;
+  document.getElementById("modalEvent").textContent = h.event;
+  document.getElementById("modalYear").textContent = h.stage;
+  document.getElementById("honorModal").classList.add("open");
+}
+function closeHonorModal() { document.getElementById("honorModal").classList.remove("open"); }
+document.getElementById("honorClose").addEventListener("click", closeHonorModal);
+document.getElementById("honorModal").addEventListener("click", e => { if (e.target.id === "honorModal") closeHonorModal(); });
+document.getElementById("modalPrev").addEventListener("click", () => openHonorModal(modalIdx - 1));
+document.getElementById("modalNext").addEventListener("click", () => openHonorModal(modalIdx + 1));
+
+function renderGallery() {
+  const grid = document.getElementById("galleryGrid");
+  grid.innerHTML = GALLERY.map((g,i) => `
+    <div class="gal-item ${g.featured ? "featured" : ""}" data-gidx="${i}" role="button" tabindex="0" aria-label="Open ${g.title}">
+      <img src="${g.src}" alt="${g.title}" loading="lazy"/>
+      <div class="gal-cap"><small>${g.tag}</small><strong>${g.title}</strong></div>
+    </div>`).join("");
+  grid.querySelectorAll(".gal-item").forEach(item => {
+    const open = () => openLightbox(Number(item.dataset.gidx));
+    item.addEventListener("click", open);
+    item.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+}
+let lbIdx = 0;
+function openLightbox(idx) {
+  lbIdx = (idx + GALLERY.length) % GALLERY.length;
+  const item = GALLERY[lbIdx];
+  document.getElementById("lbImg").src = item.src;
+  document.getElementById("lbImg").alt = item.title;
+  document.getElementById("lbCap").textContent = `${lbIdx + 1} / ${GALLERY.length} — ${item.cap}`;
+  document.getElementById("lightboxModal").classList.add("open");
+}
+function closeLightbox() { document.getElementById("lightboxModal").classList.remove("open"); }
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lightboxModal").addEventListener("click", e => { if (e.target.id === "lightboxModal") closeLightbox(); });
+document.getElementById("lbPrev").addEventListener("click", () => openLightbox(lbIdx - 1));
+document.getElementById("lbNext").addEventListener("click", () => openLightbox(lbIdx + 1));
+const heroPoster = document.getElementById("heroPoster");
+heroPoster.addEventListener("click", () => openLightbox(0));
+heroPoster.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(0); } });
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeHonorModal(); closeLightbox(); }
+  if (document.getElementById("lightboxModal").classList.contains("open")) {
+    if (e.key === "ArrowLeft") openLightbox(lbIdx - 1);
+    if (e.key === "ArrowRight") openLightbox(lbIdx + 1);
+  }
+  if (document.getElementById("honorModal").classList.contains("open")) {
+    if (e.key === "ArrowLeft") openHonorModal(modalIdx - 1);
+    if (e.key === "ArrowRight") openHonorModal(modalIdx + 1);
+  }
+});
+
+/* Subtle Count-up Animation */
+function animateAthCounters() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  athleticsView.querySelectorAll("[data-count]").forEach(el => {
+    const target = parseFloat(el.dataset.count);
+    const dec = Number(el.dataset.dec || 0);
+    const suf = el.dataset.suf || "";
+    const dur = 1050, start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = (target * ease).toFixed(dec) + suf;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toFixed(dec) + suf;
+    }
+    requestAnimationFrame(tick);
+  });
 }
 
-// Initialize
+/* Straightaway Split Comparison */
+const LANES = [{time:10.97,dist:100},{time:12.60,dist:100},{time:13.26,dist:100},{time:7.19,dist:60}];
+let simSpeed = 2.5, simRaf = null, simTimer = null;
+const simClock = document.getElementById("simClock");
+const simSignal = document.getElementById("simSignal");
+const simStartBtn = document.getElementById("simStartBtn");
+
+document.querySelectorAll("#ath-records .seg-mini button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#ath-records .seg-mini button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    simSpeed = Number(btn.dataset.spd);
+  });
+});
+function resetSim() {
+  if (simRaf) cancelAnimationFrame(simRaf);
+  if (simTimer) clearTimeout(simTimer);
+  simClock.textContent = "00.00s";
+  simSignal.textContent = "Ready";
+  simSignal.className = "signal-tag";
+  simStartBtn.textContent = "Start Race";
+  LANES.forEach((_, i) => {
+    document.getElementById("run" + i).style.left = "0%";
+    document.getElementById("trail" + i).style.width = "0%";
+    document.getElementById("res" + i).classList.remove("show");
+  });
+}
+function startSim() {
+  resetSim();
+  simStartBtn.textContent = "Running…";
+  simSignal.textContent = "On Marks";
+  simTimer = setTimeout(() => {
+    simSignal.textContent = "Set";
+    simSignal.className = "signal-tag set";
+    simTimer = setTimeout(() => {
+      simSignal.textContent = "Go";
+      simSignal.className = "signal-tag go";
+      const t0 = performance.now(), maxT = Math.max(...LANES.map(l => l.time));
+      function frame(now) {
+        const simSec = ((now - t0) / 1000) * simSpeed;
+        simClock.textContent = Math.min(simSec, maxT).toFixed(2).padStart(5, "0") + "s";
+        LANES.forEach((l, i) => {
+          const pct = (l.dist / 100) * Math.min(1, simSec / l.time) * 100;
+          document.getElementById("run" + i).style.left = pct.toFixed(2) + "%";
+          document.getElementById("trail" + i).style.width = pct.toFixed(2) + "%";
+          if (simSec >= l.time) document.getElementById("res" + i).classList.add("show");
+        });
+        if (simSec < maxT) simRaf = requestAnimationFrame(frame);
+        else { simSignal.textContent = "Finished"; simStartBtn.textContent = "Replay Race"; }
+      }
+      simRaf = requestAnimationFrame(frame);
+    }, 500);
+  }, 420);
+}
+simStartBtn.addEventListener("click", startSim);
+document.getElementById("simResetBtn").addEventListener("click", resetSim);
+
+/* ========================= INIT ========================= */
 renderProjects("all");
 renderDonut(FALLBACK_LANGS);
 renderMonthlyChart();
 hydrateFromGitHub();
 typeLoop();
+renderHonors("all");
+renderGallery();
 
 document.querySelectorAll(".filter-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -834,43 +2420,45 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
     renderProjects(btn.dataset.filter);
   });
 });
-
+document.querySelectorAll(".ath-filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".ath-filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderHonors(btn.dataset.afilter);
+  });
+});
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); }
-  });
-}, { threshold: 0.12 });
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
 const topBtn = document.getElementById("topBtn");
 window.addEventListener("scroll", () => topBtn.classList.toggle("show", window.scrollY > 480), { passive: true });
 topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-const menuBtn = document.getElementById("menuBtn");
-const mobileMenu = document.getElementById("mobileMenu");
 menuBtn.addEventListener("click", () => {
   const open = mobileMenu.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
 });
 mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
 
-document.getElementById("copyEmailBtn").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText("stds9308@gmail.com");
-  } catch {
-    const tmp = document.createElement("textarea");
-    tmp.value = "stds9308@gmail.com";
-    document.body.appendChild(tmp);
-    tmp.select();
-    document.execCommand("copy");
-    tmp.remove();
-  }
-  const toast = document.getElementById("toast");
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2200);
+document.querySelectorAll(".copy-email-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("stds9308@gmail.com"); }
+    catch { const tmp = document.createElement("textarea"); tmp.value = "stds9308@gmail.com"; document.body.appendChild(tmp); tmp.select(); document.execCommand("copy"); tmp.remove(); }
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2200);
+  });
 });
+
+// Support direct URL linking: #athletics or ?mode=athletics
+const params = new URLSearchParams(window.location.search);
+if (params.get("mode") === "athletics" || window.location.hash.startsWith("#ath") || window.location.hash === "#athletics") {
+  setMode("athletics", { scrollTop: false, updateUrl: false });
+}
 </script>
 </body>
 </html>
