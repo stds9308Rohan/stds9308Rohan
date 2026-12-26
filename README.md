@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <b>⚡ Raw Data → Reliable Pipelines → Machine Learning → Intelligent Systems → Impact</b>
+  <b> Raw Data → Reliable Pipelines → Machine Learning → Intelligent Systems → Impact</b>
 </p>
 
 <p align="center">
@@ -47,7 +47,7 @@
 
 **Data Science & AI Student** • **Frontend Developer** • **Machine Learning** • **Agentic AI** • **Data Engineering**
 
-<sub>📍 Dombivli(E)/ Mumbai, India &nbsp;•&nbsp; 🎓 B.Sc. Data Science (CGPA 9.4 / 10) &nbsp;•&nbsp;  Competitive Sprinter</sub>
+<sub> Dombivli(E)/ Mumbai, India &nbsp;•&nbsp; 🎓 B.Sc. Data Science (CGPA 9.4 / 10) &nbsp;•&nbsp;  Competitive Sprinter</sub>
 
 </div>
 
