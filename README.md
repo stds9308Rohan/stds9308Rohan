@@ -66,7 +66,7 @@
 </p>
 
 <p align="center">
-  <sub>🌐 <b>Portfolio:</b> <a href="https://stds9308rohan.github.io/stds9308Rohan/">https://stds9308rohan.github.io/stds9308Rohan/</a> &nbsp;(case-sensitive <code>R</code> in <code>stds9308Rohan</code>)</sub>
+  <sub>🌐 <b>Portfolio:</b> <a href="https://stds9308rohan.github.io/stds9308Rohan/">https://stds9308rohan.github.io/stds9308Rohan/</a> &nbsp;</sub>
 </p>
 
 ---
