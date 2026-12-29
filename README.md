@@ -93,7 +93,7 @@ Studying **Data Science, Artificial Intelligence, Mathematics and Statistics**, 
 <td width="36%" align="center" valign="middle">
 
 <img src="https://img.shields.io/badge/CGPA-9.3%20%2F%2010-06B6D4?style=for-the-badge&labelColor=0F172A" alt="CGPA 9.3/10" /><br><br>
-<img src="https://img.shields.io/badge/SEM%20II-RANK%203-PB%209.73-F59E0B?style=for-the-badge&labelColor=0F172A" alt="Rank 3 PB 9.73" /><br><br>
+<img src="https://img.shields.io/badge/PB 9.73 SEM%20II-RANK%203-F59E0B?style=for-the-badge&labelColor=0F172A" alt="Rank 3 PB 9.73" /><br><br>
 <img src="https://img.shields.io/badge/HACKATHONS-5%C3%97-EC4899?style=for-the-badge&labelColor=0F172A" alt="5x Hackathon Experience" />
 
 </td>
