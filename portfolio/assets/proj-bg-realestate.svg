@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" fill="none">
+  <defs>
+    <radialGradient id="g" cx="72%" cy="54%" r="55%">
+      <stop offset="0%" stop-color="#C27803" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C27803" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="340" fill="url(#g)"/>
+  <!-- Blueprint grid -->
+  <g stroke="#C27803" stroke-opacity="0.12" stroke-width="1">
+    <path d="M120 80H420M120 140H420M120 200H420M120 260H420"/>
+    <path d="M180 0V340M240 0V340M300 0V340M360 0V340"/>
+  </g>
+  <!-- Architectural skyline / house elevation -->
+  <g stroke="#C27803" stroke-opacity="0.42" stroke-width="1.8" fill="#C27803" fill-opacity="0.06">
+    <rect x="204" y="168" width="54" height="122" rx="3"/>
+    <path d="M266 290 V132 L308 100 L350 132 V290 Z"/>
+    <rect x="356" y="182" width="44" height="108" rx="3"/>
+    <rect x="292" y="230" width="32" height="60" rx="2" fill="#FFFFFF" fill-opacity="0.6"/>
+  </g>
+  <!-- Windows -->
+  <g fill="#C27803" fill-opacity="0.28">
+    <rect x="218" y="188" width="10" height="12" rx="1"/><rect x="234" y="188" width="10" height="12" rx="1"/>
+    <rect x="218" y="212" width="10" height="12" rx="1"/><rect x="234" y="212" width="10" height="12" rx="1"/>
+    <rect x="284" y="148" width="14" height="16" rx="1"/><rect x="318" y="148" width="14" height="16" rx="1"/>
+    <rect x="284" y="178" width="14" height="16" rx="1"/><rect x="318" y="178" width="14" height="16" rx="1"/>
+  </g>
+  <!-- Rising Random Forest valuation regression line -->
+  <path d="M134 252 L198 220 L254 196 L316 142 L384 74" stroke="#C27803" stroke-opacity="0.72" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M134 252 L198 220 L254 196 L316 142 L384 74 V290 H134 Z" fill="#C27803" fill-opacity="0.06"/>
+  <g fill="#C27803" fill-opacity="0.65">
+    <circle cx="198" cy="220" r="4"/><circle cx="254" cy="196" r="4"/><circle cx="316" cy="142" r="4.5"/><circle cx="384" cy="74" r="5"/>
+  </g>
+</svg>

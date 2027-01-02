@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" fill="none">
+  <defs>
+    <radialGradient id="g" cx="72%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="340" fill="url(#g)"/>
+  <!-- Circuit dot grid -->
+  <g fill="#4F46E5" fill-opacity="0.18">
+    <circle cx="160" cy="40" r="1.5"/><circle cx="210" cy="40" r="1.5"/><circle cx="260" cy="40" r="1.5"/><circle cx="310" cy="40" r="1.5"/><circle cx="360" cy="40" r="1.5"/>
+    <circle cx="160" cy="90" r="1.5"/><circle cx="210" cy="90" r="1.5"/><circle cx="260" cy="90" r="1.5"/><circle cx="310" cy="90" r="1.5"/><circle cx="360" cy="90" r="1.5"/>
+    <circle cx="160" cy="140" r="1.5"/><circle cx="210" cy="140" r="1.5"/><circle cx="260" cy="140" r="1.5"/><circle cx="310" cy="140" r="1.5"/><circle cx="360" cy="140" r="1.5"/>
+    <circle cx="160" cy="190" r="1.5"/><circle cx="210" cy="190" r="1.5"/><circle cx="260" cy="190" r="1.5"/><circle cx="310" cy="190" r="1.5"/><circle cx="360" cy="190" r="1.5"/>
+    <circle cx="160" cy="240" r="1.5"/><circle cx="210" cy="240" r="1.5"/><circle cx="260" cy="240" r="1.5"/><circle cx="310" cy="240" r="1.5"/><circle cx="360" cy="240" r="1.5"/>
+    <circle cx="160" cy="290" r="1.5"/><circle cx="210" cy="290" r="1.5"/><circle cx="260" cy="290" r="1.5"/><circle cx="310" cy="290" r="1.5"/><circle cx="360" cy="290" r="1.5"/>
+  </g>
+  <!-- Multi-agent orchestration links -->
+  <g stroke="#4F46E5" stroke-opacity="0.38" stroke-width="1.8" stroke-linecap="round">
+    <path d="M295 162 L212 96"/>
+    <path d="M295 162 L370 92"/>
+    <path d="M295 162 L386 184"/>
+    <path d="M295 162 L346 266"/>
+    <path d="M295 162 L218 242"/>
+    <path d="M212 96 L370 92" stroke-dasharray="5 5" stroke-opacity="0.26"/>
+    <path d="M218 242 L346 266" stroke-dasharray="5 5" stroke-opacity="0.26"/>
+  </g>
+  <!-- Central Agent Loop ring -->
+  <g transform="translate(295,162)">
+    <circle r="48" stroke="#4F46E5" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <circle r="30" fill="#4F46E5" fill-opacity="0.10" stroke="#4F46E5" stroke-opacity="0.55" stroke-width="2"/>
+    <circle r="10" fill="#4F46E5" fill-opacity="0.5"/>
+  </g>
+  <!-- Tool / MCP satellite nodes -->
+  <g stroke="#4F46E5" stroke-opacity="0.5" stroke-width="1.6" fill="#FFFFFF" fill-opacity="0.7">
+    <rect x="194" y="78" width="36" height="36" rx="10"/>
+    <circle cx="370" cy="92" r="18"/>
+    <rect x="370" y="168" width="32" height="32" rx="8"/>
+    <circle cx="346" cy="266" r="18"/>
+    <rect x="200" y="224" width="36" height="36" rx="10"/>
+  </g>
+  <g fill="#4F46E5" fill-opacity="0.45">
+    <circle cx="212" cy="96" r="4"/><circle cx="370" cy="92" r="4"/>
+    <circle cx="386" cy="184" r="4"/><circle cx="346" cy="266" r="4"/><circle cx="218" cy="242" r="4"/>
+  </g>
+</svg>

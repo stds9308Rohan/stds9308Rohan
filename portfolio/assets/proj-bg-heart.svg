@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" fill="none">
+  <defs>
+    <radialGradient id="g" cx="72%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#D93025" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#D93025" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="340" fill="url(#g)"/>
+  <!-- Subtle clinical ECG paper grid -->
+  <g stroke="#D93025" stroke-opacity="0.10" stroke-width="0.9">
+    <path d="M120 40H420M120 80H420M120 120H420M120 160H420M120 200H420M120 240H420M120 280H420"/>
+    <path d="M160 0V340M200 0V340M240 0V340M280 0V340M320 0V340M360 0V340M400 0V340"/>
+  </g>
+  <!-- Stylized geometric heart silhouette -->
+  <g transform="translate(300,164)">
+    <circle r="108" stroke="#D93025" stroke-opacity="0.14" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <path d="M0 78 C-14 66 -86 18 -86 -34 C-86 -66 -60 -86 -32 -86 C-14 -86 -4 -76 0 -64 C4 -76 14 -86 32 -86 C60 -86 86 -66 86 -34 C86 18 14 66 0 78 Z" fill="#D93025" fill-opacity="0.10" stroke="#D93025" stroke-opacity="0.45" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+  <!-- Crisp ECG Pulse waveform running straight across -->
+  <path d="M90 176 H178 L194 176 L208 158 L222 192 L244 106 L264 236 L282 152 L298 176 L326 176 L340 162 L354 176 H420" stroke="#D93025" stroke-opacity="0.68" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="244" cy="106" r="4.5" fill="#D93025" fill-opacity="0.6"/>
+  <circle cx="264" cy="236" r="4" fill="#D93025" fill-opacity="0.45"/>
+</svg>
